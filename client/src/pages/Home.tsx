@@ -70,7 +70,7 @@ export default function Home() {
                   </div>
                   <div>
                     <h4 className="font-heading font-bold text-2xl text-primary">Online</h4>
-                    <p className="text-sm text-muted-foreground">Pan-India Support</p>
+                    <p className="text-sm text-muted-foreground">Worldwide Support</p>
                   </div>
                   <div>
                     <h4 className="font-heading font-bold text-2xl text-primary">Home</h4>

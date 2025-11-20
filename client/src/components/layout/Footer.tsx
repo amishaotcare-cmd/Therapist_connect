@@ -65,7 +65,7 @@ export function Footer() {
                 <MapPin className="h-5 w-5 text-primary mt-0.5 shrink-0" />
                 <span>
                   Home Visits: Mumbai (Andheri, Juhu, Goregaon, Malad)<br/>
-                  Online: Pan-India
+                  Online: Worldwide
                 </span>
               </li>
               <li className="flex items-start gap-3 text-muted-foreground">

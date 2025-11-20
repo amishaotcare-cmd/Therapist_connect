@@ -87,7 +87,7 @@ export default function Contact() {
                     <h3 className="font-bold text-lg mb-1">Service Areas</h3>
                     <p className="text-muted-foreground">
                       <strong>Home Visits:</strong> Mumbai (Andheri, Juhu, Goregaon, Malad)<br/>
-                      <strong>Online:</strong> Available Pan-India
+                      <strong>Online:</strong> Available Worldwide
                     </p>
                   </div>
                 </Card>

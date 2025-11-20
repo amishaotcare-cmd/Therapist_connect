@@ -59,7 +59,7 @@ export default function Services() {
             <h1 className="font-heading text-4xl md:text-5xl font-bold text-foreground mb-6">My Services</h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
               Comprehensive occupational therapy interventions designed to help you or your child thrive. 
-              Available online across India and via home visits in Mumbai.
+              Available online worldwide and via home visits in Mumbai.
             </p>
           </div>
         </div>
@@ -85,7 +85,7 @@ export default function Services() {
               <div className="bg-blue-50 p-8 rounded-3xl border border-blue-100">
                 <h3 className="font-heading text-2xl font-bold text-blue-800 mb-4">Online Consultations</h3>
                 <p className="text-blue-700/80 mb-6">
-                  Accessible pan-India. Perfect for assessment, parent coaching, and home program monitoring.
+                  Accessible worldwide. Perfect for assessment, parent coaching, and home program monitoring.
                 </p>
                 <ul className="space-y-3">
                   <li className="flex items-center gap-2 text-blue-800">

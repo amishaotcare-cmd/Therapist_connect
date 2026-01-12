@@ -3,7 +3,7 @@ import { Footer } from "@/components/layout/Footer";
 import { WhatsAppFloat } from "@/components/ui/WhatsAppFloat";
 import { Button } from "@/components/ui/button";
 import { GraduationCap, Briefcase, MapPin, Calendar } from "lucide-react";
-import profileImage from '@assets/generated_images/professional_headshot_of_a_friendly_female_occupational_therapist.png';
+
 
 export default function About() {
   return (
@@ -25,13 +25,6 @@ export default function About() {
           <div className="flex flex-col lg:flex-row items-start gap-12 lg:gap-20 mb-20">
             <div className="w-full lg:w-2/5">
               <div className="sticky top-24">
-                <div className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl mb-8">
-                  <img 
-                    src={profileImage} 
-                    alt="Amisha Meshram" 
-                    className="w-full h-full object-cover"
-                  />
-                </div>
                 <div className="bg-white p-6 rounded-2xl shadow-sm border border-border">
                   <h3 className="font-heading text-xl font-bold mb-4">Quick Details</h3>
                   <ul className="space-y-4">

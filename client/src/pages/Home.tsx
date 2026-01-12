@@ -7,7 +7,7 @@ import { ArrowRight, CheckCircle2, Baby, Brain, Hand, Heart, Star, Users, Messag
 import heroImage from '@assets/generated_images/hero_image_of_a_bright,_welcoming_therapy_space_with_colorful_sensory_toys.png';
 import pediatricImage from '@assets/generated_images/child_playing_with_building_blocks_focusing_on_fine_motor_skills.png';
 import adultImage from '@assets/generated_images/adult_performing_hand_therapy_exercises.png';
-import profileImage from '@assets/generated_images/professional_headshot_of_a_friendly_female_occupational_therapist.png';
+import profileImage from '@assets/4f546064-6edb-473d-bc4f-85645fe37baa_1768235206610.jpg';
 import { Link } from "wouter";
 
 // Animation variants
@@ -121,7 +121,7 @@ export default function Home() {
                   <img 
                     src={profileImage} 
                     alt="Amisha Meshram" 
-                    className="w-full h-full object-cover rounded-full border-4 border-white shadow-xl"
+                    className="w-full h-full object-cover object-top rounded-full border-4 border-white shadow-xl"
                   />
                 </div>
               </div>

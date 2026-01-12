@@ -70,7 +70,7 @@ export function Footer() {
               </li>
               <li className="flex items-start gap-3 text-muted-foreground">
                 <Phone className="h-5 w-5 text-primary mt-0.5 shrink-0" />
-                <span>Available Mon-Sat: 7:30 PM - 9:30 PM</span>
+                <span>Available Mon-Sun: 9:30 AM - 9:30 PM</span>
               </li>
             </ul>
           </div>

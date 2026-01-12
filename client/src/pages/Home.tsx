@@ -28,7 +28,6 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background font-sans selection:bg-primary/20">
       <Navbar />
-      
       <main>
         {/* Hero Section */}
         <section className="relative overflow-hidden py-12 md:py-24 lg:py-32 bg-gradient-to-b from-white to-primary/5">
@@ -65,7 +64,7 @@ export default function Home() {
                 
                 <motion.div variants={item} className="mt-12 grid grid-cols-3 gap-6 border-t border-primary/10 pt-8">
                   <div>
-                    <h4 className="font-heading font-bold text-2xl text-primary">1-2+</h4>
+                    <h4 className="font-heading font-bold text-2xl text-primary">2+</h4>
                     <p className="text-sm text-muted-foreground">Years Experience</p>
                   </div>
                   <div>
@@ -329,7 +328,6 @@ export default function Home() {
         </section>
 
       </main>
-      
       <Footer />
       <WhatsAppFloat />
     </div>

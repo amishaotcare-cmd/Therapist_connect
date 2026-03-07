@@ -294,17 +294,20 @@ export default function Home() {
                  {
                    title: "First Meeting",
                    quote: "We met Amisha for the first time for our child's review, and it turned into such a comforting conversation. She listened so patiently to everything I shared and explained things with so much clarity. I honestly walked out feeling lighter, it felt like I needed that session just as much. So grateful for her warmth",
-                   author: "Parent"
+                   author: "Parent",
+                   serviceType: "Home Visit"
                  },
                  {
                    title: "Saying 'Ami'",
                    quote: "When we started with Amisha, our daughter was completely non-verbal. Over the past year, we've seen the most beautiful progress and such a genuine bond between them. The day she said 'Ami' and said her name was such an emotional moment. We could see how much it meant to Amisha. That connection says everything. We're so happy with how far she's come.",
-                   author: "Parent"
+                   author: "Parent",
+                   serviceType: "Home Visit"
                  },
                  {
                    title: "Zones & PEERS",
                    quote: "Since Amisha started working on Zones and PEERS, we've seen such a positive change. Earlier, conversations and friendships felt almost impossible. Now our child is starting conversations and slowly making friends. It's something we once worried about so much. We're truly happy with the progress.",
-                   author: "Parent"
+                   author: "Parent",
+                   serviceType: "Online Consultation"
                  }
                ].map((testimonial, i) => (
                  <div key={i} className="bg-white/10 backdrop-blur-md border border-white/20 p-8 rounded-2xl">
@@ -321,7 +324,7 @@ export default function Home() {
                      </div>
                      <div>
                        <p className="font-bold text-sm text-white">{testimonial.author}</p>
-                       <p className="text-xs text-white/60">Online Consultation</p>
+                       <p className="text-xs text-white/60">{testimonial.serviceType}</p>
                      </div>
                    </div>
                  </div>

@@ -1,12 +1,13 @@
 import { Link } from "wouter";
-import { Mail, MapPin, Phone, Instagram, Linkedin } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
+import { email } from "@/lib/practice";
+import { navItems } from "./navigation";
 
 export function Footer() {
   return (
     <footer className="bg-primary/5 pt-16 pb-8">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
-          
           {/* Brand */}
           <div className="space-y-4">
             <div className="flex items-center gap-2">
@@ -18,35 +19,25 @@ export function Footer() {
               </span>
             </div>
             <p className="text-muted-foreground leading-relaxed max-w-sm">
-              Dedicated Occupational Therapist helping children and adults achieve independence and improve their quality of life through personalized, evidence-based care.
+              Registered Occupational Therapist supporting children,
+              adolescents, and adults in their everyday activities.
             </p>
-            <div className="flex gap-4 pt-2">
-              <a href="#" className="bg-white p-2 rounded-full text-primary hover:text-secondary transition-colors shadow-sm">
-                <Instagram size={20} />
-              </a>
-              <a href="#" className="bg-white p-2 rounded-full text-primary hover:text-secondary transition-colors shadow-sm">
-                <Linkedin size={20} />
-              </a>
-            </div>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h3 className="font-heading text-lg font-bold text-foreground mb-6">Quick Links</h3>
+            <h3 className="font-heading text-lg font-bold text-foreground mb-6">
+              Quick Links
+            </h3>
             <ul className="space-y-3">
-              {[
-                { label: "Home", href: "/" },
-                { label: "About Me", href: "/about" },
-                { label: "Services", href: "/services" },
-                { label: "Approach", href: "/approach" },
-                { label: "Contact", href: "/contact" },
-              ].map((link) => (
+              {navItems.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href}>
-                    <a className="text-muted-foreground hover:text-primary transition-colors flex items-center gap-2">
-                      <span className="h-1.5 w-1.5 rounded-full bg-secondary"></span>
-                      {link.label}
-                    </a>
+                  <Link
+                    href={link.href}
+                    className="text-muted-foreground hover:text-primary transition-colors flex items-center gap-2"
+                  >
+                    <span className="h-1.5 w-1.5 rounded-full bg-secondary"></span>
+                    {link.name}
                   </Link>
                 </li>
               ))}
@@ -55,22 +46,26 @@ export function Footer() {
 
           {/* Contact Info */}
           <div>
-            <h3 className="font-heading text-lg font-bold text-foreground mb-6">Contact</h3>
+            <h3 className="font-heading text-lg font-bold text-foreground mb-6">
+              Contact
+            </h3>
             <ul className="space-y-4">
               <li className="flex items-start gap-3 text-muted-foreground">
                 <Mail className="h-5 w-5 text-primary mt-0.5 shrink-0" />
-                <a href="mailto:amisha.otcare@gmail.com" className="hover:text-primary">amisha.otcare@gmail.com</a>
+                <a
+                  href={`mailto:${email}`}
+                  className="hover:text-primary [overflow-wrap:anywhere]"
+                >
+                  {email}
+                </a>
               </li>
               <li className="flex items-start gap-3 text-muted-foreground">
                 <MapPin className="h-5 w-5 text-primary mt-0.5 shrink-0" />
                 <span>
-                  Home Visits: Mumbai (Andheri, Juhu, Goregaon, Malad)<br/>
+                  Home Visits: Mumbai (Andheri, Juhu, Goregaon, Malad)
+                  <br />
                   Online: Worldwide
                 </span>
-              </li>
-              <li className="flex items-start gap-3 text-muted-foreground">
-                <Phone className="h-5 w-5 text-primary mt-0.5 shrink-0" />
-                <span>Available Mon-Sun: 9:30 AM - 9:30 PM</span>
               </li>
             </ul>
           </div>

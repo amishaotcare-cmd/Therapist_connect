@@ -1,190 +1,159 @@
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
-import { WhatsAppFloat } from "@/components/ui/WhatsAppFloat";
+import type { FormEvent } from "react";
+import { Clock, Mail, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Card } from "@/components/ui/card";
-import { Mail, Phone, MapPin, Clock, Send } from "lucide-react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { useToast } from "@/hooks/use-toast";
+import { email } from "@/lib/practice";
 
-const formSchema = z.object({
-  name: z.string().min(2, { message: "Name must be at least 2 characters." }),
-  email: z.string().email({ message: "Please enter a valid email address." }),
-  phone: z.string().min(10, { message: "Please enter a valid phone number." }),
-  message: z.string().min(10, { message: "Message must be at least 10 characters." }),
-});
+function openDraft(event: FormEvent<HTMLFormElement>) {
+  event.preventDefault();
+  const fields = new FormData(event.currentTarget);
+  const phone = String(fields.get("phone")).trim();
+  const message = String(fields.get("message")).trim();
+
+  const body = [
+    message,
+    "",
+    String(fields.get("name")).trim(),
+    `Email: ${fields.get("email")}`,
+    ...(phone ? [`Phone: ${phone}`] : []),
+  ].join("\r\n");
+  window.location.href = `mailto:${email}?subject=Consultation%20inquiry&body=${encodeURIComponent(body)}`;
+}
 
 export default function Contact() {
-  const { toast } = useToast();
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
-    defaultValues: {
-      name: "",
-      email: "",
-      phone: "",
-      message: "",
-    },
-  });
-
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
-    toast({
-      title: "Message Sent!",
-      description: "Thank you for reaching out. I will get back to you shortly.",
-    });
-    form.reset();
-  }
-
   return (
-    <div className="min-h-screen bg-background font-sans">
-      <Navbar />
-      
-      <main className="pt-12 pb-24">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mx-auto text-center mb-16">
-            <h1 className="font-heading text-4xl md:text-5xl font-bold text-foreground mb-6">Get in Touch</h1>
-            <p className="text-lg text-muted-foreground">
-              Have questions? Ready to book a session? I'm here to help.
-            </p>
-          </div>
-
-          <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
-            {/* Contact Info */}
-            <div className="space-y-8">
-              <div className="grid gap-6">
-                <Card className="p-6 border-border/50 shadow-sm flex items-start gap-4">
-                  <div className="bg-primary/10 p-3 rounded-full text-primary">
-                    <Phone size={24} />
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-lg mb-1">Phone / WhatsApp</h3>
-                    <p className="text-muted-foreground mb-2">Available for booking inquiries</p>
-                    <a href="https://wa.me/910000000000" className="text-primary font-semibold hover:underline">Chat on WhatsApp</a>
-                  </div>
-                </Card>
-
-                <Card className="p-6 border-border/50 shadow-sm flex items-start gap-4">
-                  <div className="bg-primary/10 p-3 rounded-full text-primary">
-                    <Mail size={24} />
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-lg mb-1">Email</h3>
-                    <p className="text-muted-foreground mb-2">For general queries and reports</p>
-                    <a href="mailto:amisha.otcare@gmail.com" className="text-primary font-semibold hover:underline">amisha.otcare@gmail.com</a>
-                  </div>
-                </Card>
-
-                <Card className="p-6 border-border/50 shadow-sm flex items-start gap-4">
-                  <div className="bg-primary/10 p-3 rounded-full text-primary">
-                    <MapPin size={24} />
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-lg mb-1">Service Areas</h3>
-                    <p className="text-muted-foreground">
-                      <strong>Home Visits:</strong> Mumbai (Andheri, Juhu, Goregaon, Malad)<br/>
-                      <strong>Online:</strong> Available Worldwide
-                    </p>
-                  </div>
-                </Card>
-
-                <Card className="p-6 border-border/50 shadow-sm flex items-start gap-4">
-                  <div className="bg-primary/10 p-3 rounded-full text-primary">
-                    <Clock size={24} />
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-lg mb-1">Availability</h3>
-                    <p className="text-muted-foreground">
-                      Monday - Saturday: 7:30 PM - 9:30 PM<br/>
-                      Sunday: By prior appointment only
-                    </p>
-                  </div>
-                </Card>
-              </div>
+    <main className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 lg:py-20">
+      <div className="mb-12 text-center">
+        <h1 className="mb-4 text-4xl md:text-5xl">Get in Touch</h1>
+        <p className="text-lg text-muted-foreground">
+          Ask a question or request a consultation with Amisha.
+        </p>
+      </div>
+      <div className="grid gap-8 lg:grid-cols-2">
+        <div className="space-y-5">
+          <Card className="flex gap-4 p-5 sm:p-7">
+            <Mail className="shrink-0 text-primary" />
+            <div>
+              <h2 className="mb-1 text-lg">Email</h2>
+              <a
+                href={`mailto:${email}`}
+                className="font-semibold text-primary hover:underline [overflow-wrap:anywhere]"
+              >
+                {email}
+              </a>
             </div>
-
-            {/* Contact Form */}
-            <div className="bg-white p-8 md:p-10 rounded-3xl shadow-lg border border-border/50">
-              <h2 className="font-heading text-2xl font-bold mb-6">Send a Message</h2>
-              <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                  <FormField
-                    control={form.control}
-                    name="name"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Full Name</FormLabel>
-                        <FormControl>
-                          <Input placeholder="John Doe" {...field} className="rounded-xl bg-background/50 border-border focus:ring-primary" />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <FormField
-                      control={form.control}
-                      name="email"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Email</FormLabel>
-                          <FormControl>
-                            <Input placeholder="john@example.com" {...field} className="rounded-xl bg-background/50 border-border focus:ring-primary" />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    <FormField
-                      control={form.control}
-                      name="phone"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Phone Number</FormLabel>
-                          <FormControl>
-                            <Input placeholder="+91 98765 43210" {...field} className="rounded-xl bg-background/50 border-border focus:ring-primary" />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                  </div>
-
-                  <FormField
-                    control={form.control}
-                    name="message"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>How can I help?</FormLabel>
-                        <FormControl>
-                          <Textarea 
-                            placeholder="Tell me a bit about your needs..." 
-                            className="min-h-[120px] rounded-xl bg-background/50 border-border focus:ring-primary resize-none" 
-                            {...field} 
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-
-                  <Button type="submit" className="w-full bg-primary hover:bg-primary/90 text-white font-bold py-6 rounded-xl text-lg shadow-lg shadow-primary/20">
-                    <Send className="mr-2 h-5 w-5" /> Send Message
-                  </Button>
-                </form>
-              </Form>
+          </Card>
+          <Card className="flex gap-4 p-5 sm:p-7">
+            <MapPin className="shrink-0 text-primary" />
+            <div>
+              <h2 className="mb-1 text-lg">Service Areas</h2>
+              <p className="text-muted-foreground">
+                <strong>Home visits:</strong> Mumbai (Andheri, Juhu, Goregaon,
+                Malad)
+                <br />
+                <strong>Online:</strong> Worldwide
+              </p>
             </div>
-          </div>
+          </Card>
+          <Card className="flex gap-4 p-5 sm:p-7">
+            <Clock className="shrink-0 text-primary" />
+            <div>
+              <h2 className="mb-1 text-lg">Availability</h2>
+              <p className="text-muted-foreground">
+                Monday – Saturday: 7:30 PM – 9:30 PM
+                <br />
+                Sunday: By prior appointment only
+              </p>
+            </div>
+          </Card>
         </div>
-      </main>
-      
-      <Footer />
-      <WhatsAppFloat />
-    </div>
+        <form
+          onSubmit={openDraft}
+          className="space-y-5 rounded-3xl border bg-white p-5 shadow-sm sm:p-8"
+        >
+          <h2 className="text-2xl">Prepare an email</h2>
+          <p className="text-muted-foreground">
+            Review and send your message in your email app. For privacy, please
+            leave out medical details.
+          </p>
+          <div>
+            <label htmlFor="name" className="font-medium">
+              Full name
+            </label>
+            <Input
+              id="name"
+              name="name"
+              autoComplete="name"
+              required
+              minLength={2}
+              maxLength={80}
+              pattern=".*\S.*\S.*"
+              className="mt-2"
+            />
+          </div>
+          <div>
+            <label htmlFor="email" className="font-medium">
+              Email
+            </label>
+            <Input
+              id="email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              required
+              maxLength={254}
+              className="mt-2"
+            />
+          </div>
+          <div>
+            <label htmlFor="phone" className="font-medium">
+              Phone number (optional)
+            </label>
+            <Input
+              id="phone"
+              name="phone"
+              type="tel"
+              autoComplete="tel"
+              maxLength={25}
+              pattern="\+?(?:[\s\(\)\-]*[0-9]){7,15}[\s\)]*"
+              title="Enter 7 to 15 digits, including your country code."
+              className="mt-2"
+            />
+          </div>
+          <div>
+            <label htmlFor="message" className="font-medium">
+              How can I help?
+            </label>
+            <Textarea
+              id="message"
+              name="message"
+              required
+              minLength={10}
+              maxLength={600}
+              onInput={({ currentTarget }) => {
+                currentTarget.setCustomValidity(
+                  currentTarget.value.trim().length < 10
+                    ? "Please enter at least 10 characters."
+                    : "",
+                );
+              }}
+              className="mt-2 min-h-28"
+            />
+          </div>
+          <Button
+            type="submit"
+            className="w-full rounded-xl py-3 text-base hover:bg-primary/90"
+          >
+            <Mail /> Open email draft
+          </Button>
+          <p className="text-sm text-muted-foreground">
+            If your email app doesn’t open, copy your message and email {email}{" "}
+            directly.
+          </p>
+        </form>
+      </div>
+    </main>
   );
 }

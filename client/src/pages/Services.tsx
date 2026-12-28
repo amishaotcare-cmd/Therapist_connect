@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { servicesIntro } from "@/lib/practice";
+import { homeVisitCity, servicesIntro } from "@/lib/practice";
 import { Button } from "@/components/ui/button";
 import { Check } from "lucide-react";
 
@@ -119,8 +119,8 @@ export default function Services() {
                 Home Visits
               </h3>
               <p className="text-green-700/80 mb-6">
-                Available in Andheri, Juhu, Goregaon, Malad. Hands-on therapy in
-                the client's natural environment.
+                I offer home visits in {homeVisitCity} to help you practice
+                everyday skills in your own surroundings.
               </p>
               <ul className="space-y-3">
                 <li className="flex items-center gap-2 text-green-800">

@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { Mail, MapPin } from "lucide-react";
-import { email } from "@/lib/practice";
+import { email, homeVisitCity } from "@/lib/practice";
 import { navItems } from "./navigation";
 
 export function Footer() {
@@ -62,7 +62,7 @@ export function Footer() {
               <li className="flex items-start gap-3 text-muted-foreground">
                 <MapPin className="h-5 w-5 text-primary mt-0.5 shrink-0" />
                 <span>
-                  Home Visits: Mumbai (Andheri, Juhu, Goregaon, Malad)
+                  Home Visits: {homeVisitCity}
                   <br />
                   Online: Worldwide
                 </span>

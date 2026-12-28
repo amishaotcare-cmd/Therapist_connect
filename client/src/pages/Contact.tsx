@@ -1,28 +1,39 @@
-import type { FormEvent } from "react";
-import { Clock, Mail, MapPin } from "lucide-react";
+import { useState, type FormEvent } from "react";
+import { Clock, Mail, MapPin, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { email } from "@/lib/practice";
-
-function openDraft(event: FormEvent<HTMLFormElement>) {
-  event.preventDefault();
-  const fields = new FormData(event.currentTarget);
-  const phone = String(fields.get("phone")).trim();
-  const message = String(fields.get("message")).trim();
-
-  const body = [
-    message,
-    "",
-    String(fields.get("name")).trim(),
-    `Email: ${fields.get("email")}`,
-    ...(phone ? [`Phone: ${phone}`] : []),
-  ].join("\r\n");
-  window.location.href = `mailto:${email}?subject=Consultation%20inquiry&body=${encodeURIComponent(body)}`;
-}
+import { email, homeVisitCity, whatsappBookingUrl } from "@/lib/practice";
 
 export default function Contact() {
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
+    "idle",
+  );
+  const sending = status === "sending";
+
+  async function sendMessage(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (sending) return;
+    const form = event.currentTarget;
+    setStatus("sending");
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new FormData(form),
+      });
+      if (!response.ok) {
+        setStatus("error");
+        return;
+      }
+      form.reset();
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+    }
+  }
+
   return (
     <main className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 lg:py-20">
       <div className="mb-12 text-center">
@@ -33,6 +44,20 @@ export default function Contact() {
       </div>
       <div className="grid gap-8 lg:grid-cols-2">
         <div className="space-y-5">
+          <Card className="flex gap-4 p-5 sm:p-7">
+            <MessageCircle className="shrink-0 text-primary" />
+            <div>
+              <h2 className="mb-1 text-lg">WhatsApp</h2>
+              <a
+                href={whatsappBookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-primary hover:underline"
+              >
+                Chat with Amisha on WhatsApp
+              </a>
+            </div>
+          </Card>
           <Card className="flex gap-4 p-5 sm:p-7">
             <Mail className="shrink-0 text-primary" />
             <div>
@@ -50,8 +75,7 @@ export default function Contact() {
             <div>
               <h2 className="mb-1 text-lg">Service Areas</h2>
               <p className="text-muted-foreground">
-                <strong>Home visits:</strong> Mumbai (Andheri, Juhu, Goregaon,
-                Malad)
+                <strong>Home visits:</strong> {homeVisitCity}
                 <br />
                 <strong>Online:</strong> Worldwide
               </p>
@@ -70,13 +94,17 @@ export default function Contact() {
           </Card>
         </div>
         <form
-          onSubmit={openDraft}
+          action="https://formspree.io/f/maqpnnep"
+          method="post"
+          onSubmit={sendMessage}
+          onInput={() => setStatus("idle")}
+          aria-busy={sending}
           className="space-y-5 rounded-3xl border bg-white p-5 shadow-sm sm:p-8"
         >
-          <h2 className="text-2xl">Prepare an email</h2>
+          <h2 className="text-2xl">Send a Message</h2>
           <p className="text-muted-foreground">
-            Review and send your message in your email app. For privacy, please
-            leave out medical details.
+            This form sends your inquiry to Amisha through Formspree. For
+            privacy, please leave out medical details.
           </p>
           <div>
             <label htmlFor="name" className="font-medium">
@@ -85,6 +113,7 @@ export default function Contact() {
             <Input
               id="name"
               name="name"
+              readOnly={sending}
               autoComplete="name"
               required
               minLength={2}
@@ -100,6 +129,7 @@ export default function Contact() {
             <Input
               id="email"
               name="email"
+              readOnly={sending}
               type="email"
               autoComplete="email"
               required
@@ -114,6 +144,7 @@ export default function Contact() {
             <Input
               id="phone"
               name="phone"
+              readOnly={sending}
               type="tel"
               autoComplete="tel"
               maxLength={25}
@@ -129,6 +160,7 @@ export default function Contact() {
             <Textarea
               id="message"
               name="message"
+              readOnly={sending}
               required
               minLength={10}
               maxLength={600}
@@ -144,14 +176,22 @@ export default function Contact() {
           </div>
           <Button
             type="submit"
+            disabled={sending}
             className="w-full rounded-xl py-3 text-base hover:bg-primary/90"
           >
-            <Mail /> Open email draft
+            <Mail /> {sending ? "Sending…" : "Send Message"}
           </Button>
-          <p className="text-sm text-muted-foreground">
-            If your email app doesn’t open, copy your message and email {email}{" "}
-            directly.
-          </p>
+          {status === "sent" && (
+            <p role="status" className="font-medium text-primary">
+              Thank you! Your message has been sent.
+            </p>
+          )}
+          {status === "error" && (
+            <p role="alert" className="text-red-800">
+              We couldn’t confirm delivery. Please try again or contact Amisha
+              by email or WhatsApp.
+            </p>
+          )}
         </form>
       </div>
     </main>

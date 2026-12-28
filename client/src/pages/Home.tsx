@@ -1,4 +1,10 @@
-import { approachIntro, biography, servicesIntro } from "@/lib/practice";
+import {
+  approachIntro,
+  biography,
+  homeVisitCity,
+  servicesIntro,
+  whatsappBookingUrl,
+} from "@/lib/practice";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, CheckCircle2, Baby, Star, Users } from "lucide-react";
 import heroImage from "@assets/generated_images/therapy-room.webp";
@@ -34,7 +40,14 @@ export default function Home() {
                   size="lg"
                   className="hover:bg-primary/90 text-lg px-6 py-4 rounded-full shadow-lg shadow-primary/25"
                 >
-                  <Link href="/contact">Book a Consultation</Link>
+                  <a
+                    href={whatsappBookingUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Book a Consultation
+                    <span className="sr-only">on WhatsApp</span>
+                  </a>
                 </Button>
                 <Link
                   href="/services"
@@ -57,7 +70,9 @@ export default function Home() {
                   <p className="font-heading font-bold text-2xl text-primary">
                     Home Visits
                   </p>
-                  <p className="text-sm text-muted-foreground">Mumbai</p>
+                  <p className="text-sm text-muted-foreground">
+                    {homeVisitCity}
+                  </p>
                 </div>
               </div>
             </div>
@@ -346,9 +361,14 @@ export default function Home() {
             variant="secondary"
             className="text-lg px-6 py-4 rounded-full shadow-xl shadow-secondary/20 motion-safe:hover:scale-105"
           >
-            <Link href="/contact">
+            <a
+              href={whatsappBookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Book a Consultation <ArrowRight />
-            </Link>
+              <span className="sr-only">on WhatsApp</span>
+            </a>
           </Button>
         </div>
       </section>

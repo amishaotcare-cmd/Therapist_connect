@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Calendar, Menu } from "lucide-react";
+import { Menu, MessageCircle } from "lucide-react";
+import { whatsappBookingUrl } from "@/lib/practice";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -32,9 +33,15 @@ export function Navbar() {
       variant="secondary"
       className="rounded-full px-5 py-3 font-semibold shadow-sm hover:bg-secondary/85"
     >
-      <Link href="/contact" onClick={() => setOpen(false)}>
-        <Calendar /> Book Consultation
-      </Link>
+      <a
+        href={whatsappBookingUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={() => setOpen(false)}
+      >
+        <MessageCircle /> Book Consultation
+        <span className="sr-only">on WhatsApp</span>
+      </a>
     </Button>
   );
 

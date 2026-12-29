@@ -1,40 +1,4 @@
 import { useEffect, useLayoutEffect, useState } from "react";
-import { Pause, Play } from "lucide-react";
-
-const preference = "otcare-reduce-motion";
-
-function reducedByChoice() {
-  try {
-    return localStorage.getItem(preference) === "true";
-  } catch {
-    return false;
-  }
-}
-
-export function MotionToggle() {
-  const [reduced, setReduced] = useState(reducedByChoice);
-
-  useLayoutEffect(() => {
-    document.documentElement.classList.toggle("reduce-motion", reduced);
-  }, [reduced]);
-
-  function changeMotion() {
-    setReduced(!reduced);
-    try {
-      localStorage.setItem(preference, String(!reduced));
-    } catch {
-      // The choice still applies to this visit if storage is blocked.
-    }
-  }
-
-  const label = reduced ? "Enable motion" : "Reduce motion";
-  return (
-    <button type="button" className="motion-switch" onClick={changeMotion} aria-label={label} title={label}>
-      {reduced ? <Play size={15} fill="currentColor" /> : <Pause size={15} fill="currentColor" />}
-      <span>{label}</span>
-    </button>
-  );
-}
 
 // Add the animation only on entry. Content stays readable if observation isn't available.
 export function usePageMotion() {

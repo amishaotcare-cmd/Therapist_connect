@@ -20,8 +20,7 @@ const objects = [
 ];
 
 function motionAllowed() {
-  return !document.documentElement.classList.contains("reduce-motion") &&
-    window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
+  return window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
 }
 
 function moveScene(event: PointerEvent<HTMLElement>) {

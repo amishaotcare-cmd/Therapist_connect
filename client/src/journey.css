@@ -6,6 +6,7 @@
 }
 
 .profile-section { border-radius: 0 0 50% 50% / 0 0 5% 5%; }
+.profile-section .display { font-size: min(4.7vw, 64px); }
 .profile-section .photo::before { background: #b1cfae; }
 .portrait-sketch {
   position: absolute; width: 100%; left: 0; top: 0; fill: none; stroke: #498472;
@@ -22,7 +23,7 @@
 .session-scene .laptop-lid, .session-scene .garden { transform-origin: center bottom; }
 .session-layout .reading { font-size: clamp(17px,1.25vw,19px); }
 #blog { padding-bottom: 0; }
-.reading-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; }
+.reading-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; }
 .reading-grid .article-link { padding: clamp(20px, 2vw, 30px); background: #fffdf8; }
 .reading-grid .article-link:nth-of-type(3n+2) { background: #f3f6ec; }
 .reading-grid .article-link:nth-of-type(3n) { background: #fff5e5; }
@@ -34,15 +35,13 @@
 @supports not (offset-path: path("M0 0L1 1")) {
   .paper-plane { transform: translate(749px,40px) rotate(-35deg); }
 }
-@media (max-width: 1023px) {
-  .reading-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
-}
 @media (max-width: 899px) {
   .session-layout { grid-template-columns: 32% 1fr; }
 }
 @media (max-width: 767px) {
   .profile-section { border-radius: 0 0 50% 50% / 0 0 2% 2%; }
   .profile-section header>div { font-size: 17px; }
+  .profile-section .display { font-size: min(8.6vw, 50px); }
   .age-jumps { gap: 7px; }
   .age-jumps a { font-size: 14px; padding: 12px 14px; gap: 5px; }
   .session-layout { grid-template-columns: 1fr; gap: 30px; }
@@ -67,7 +66,7 @@
 @keyframes follow-line { from { offset-distance: 0%; } to { offset-distance: 100%; } }
 @keyframes typing-dot { 35% { translate: 0 -3px; } 70% { translate: 0 0; } }
 @media (prefers-reduced-motion: no-preference) {
-  html:not(.reduce-motion) {
+  html {
     .photo.entered .portrait-sketch path { animation: draw 1.3s .2s var(--ease) backwards; }
     .photo.entered .portrait-sketch path+path { animation-delay: .65s; }
     .photo.entered figcaption { animation: stick-label .65s .32s var(--ease) backwards; }

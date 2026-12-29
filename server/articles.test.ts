@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { parseFeed, selectArticles } from "../api/articles.ts";
 
-function feed(title: string, link = "https://www.sciencedaily.com/releases/2026/11/261124055713.htm") {
+function feed(title: string, link = "https://medicalxpress.com/news/2026-11-skills.html") {
   return `<rss><channel><item>
     <title>${title}</title>
     <description>Occupational therapy and handwriting</description>
@@ -57,15 +57,12 @@ test("credits each publisher, validates its links and assigns audiences from hea
   assert.deepEqual(parseFeed(feed("Stimulants and ADHD in school")), []);
 });
 
-test("balances topics before filling the twelve available spaces", () => {
+test("shows at most four articles, prioritizing the newest two per topic", () => {
   const [base] = parseFeed(feed("Handwriting"));
   const articles = Array.from({ length: 20 }, (_, index) => ({
     ...base, link: `url${index}`, title: `title${index}`,
     published: index, category: String(Math.floor(index / 4)),
   }));
   const selected = selectArticles(articles);
-  assert.equal(selected.length, 12);
-  for (let category = 0; category < 5; category++) {
-    assert.ok(selected.filter(a => a.category === String(category)).length >= 2);
-  }
+  assert.deepEqual(selected.map(a => a.published), [19, 18, 15, 14]);
 });

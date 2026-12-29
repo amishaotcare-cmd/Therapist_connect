@@ -7,10 +7,10 @@ export function Profile() {
       <Portrait />
       <div className="space-y-5 text-lg leading-relaxed text-muted-foreground" data-reveal="">
           <span className="eyebrow">Meet your therapist</span>
-          <h2 className="display text-foreground">Hi, I’m <em>{fullName}</em></h2>
+          <h2 className="display text-foreground">Hi, I’m<br /><em>{fullName}</em></h2>
           <p>
             I’m an occupational therapist with a Bachelor of Occupational
-            Therapy from OT School &amp; Centre, TNMC.
+            Therapy from OT School &amp; Centre, TNMC, Mumbai.
           </p>
           <p>
             I work with children, teenagers, and adults to make everyday

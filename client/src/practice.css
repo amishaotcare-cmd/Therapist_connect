@@ -24,16 +24,12 @@ main:focus, #content:focus, #support:focus { outline: 0; }
 .brand img { width: 45px; transition: rotate .55s var(--ease); }
 .brand small { display: block; font: 600 10px/1.3 "DM Sans",sans-serif; text-transform: uppercase; letter-spacing: .16em; color: var(--pine); margin-top: 5px; }
 .section-menu { position: relative; display: flex; align-items: center; gap: clamp(18px,2.1vw,36px); }
-.section-menu a { flex: none; display: block; font-weight: 500; padding-block: 12px; transition: color .25s; }
+.section-menu a { flex: none; display: block; font-weight: 500; padding-block: 12px; transition: color .35s ease-in-out, text-shadow .35s ease-in-out; }
 .section-menu a:hover, .section-menu a[aria-current] { color: var(--pine); text-shadow: 0 0 .5px currentColor; }
-.menu-mark { position: absolute; bottom: 4px; left: 0; height: 8px; width: var(--mark-width,0px); transform: translateX(var(--mark-x,0)); fill: none; stroke: #e6a536; stroke-width: 3; stroke-linecap: round; pointer-events: none; transition: width .38s var(--ease), transform .46s var(--ease); }
-.header-actions { display: flex; align-items: center; gap: 12px; }
-.header-actions .pill { font-size: 14px; padding: 13px 18px; }
-.motion-switch { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: transparent; position: relative; color: var(--pine); }
-.motion-switch::before { content: ""; position: absolute; inset: 4px; border-radius: inherit; border: 1px solid #28615250; }
-.motion-switch:hover { background: var(--sage); }
-.motion-switch span, .object-tip { pointer-events: none; opacity: 0; position: absolute; top: 100%; left: 50%; transform: translate(-50%, 8px); font: 500 14px/1.2 "DM Sans",sans-serif; border-radius: 30px; color: white; background: var(--ink); white-space: nowrap; padding: 9px 14px; transition: .3s var(--ease); }
-.motion-switch:is(:hover,:focus-visible) span, .object-slot button:is(:hover,:focus-visible) .object-tip { opacity: 1; transform: translate(-50%, 0); }
+.menu-mark { position: absolute; bottom: 4px; left: 0; height: 8px; width: 100px; transform-origin: left; transform: scaleX(0); fill: none; stroke: #e6a536; stroke-width: 3; stroke-linecap: round; pointer-events: none; }
+.masthead .pill { font-size: 14px; padding: 13px 18px; }
+.object-tip { pointer-events: none; opacity: 0; position: absolute; left: 50%; transform: translate(-50%, 8px); font: 500 14px/1.2 "DM Sans",sans-serif; border-radius: 30px; color: white; background: var(--ink); white-space: nowrap; padding: 9px 14px; transition: .3s var(--ease); }
+.object-slot button:is(:hover,:focus-visible) .object-tip { opacity: 1; transform: translate(-50%, 0); }
 .pill, .inline-action { display: inline-flex; justify-content: center; align-items: center; gap: .62em; font-weight: 600; text-decoration: none; transition: transform .32s var(--ease), background-color .3s, box-shadow .32s; }
 .inline-action { color: var(--pine); min-height: 40px; }
 .inline-action svg, .pill svg { transition: transform .35s var(--ease); flex-shrink: 0; }
@@ -183,14 +179,12 @@ main:not(.home) h1 em { color: var(--pine); }
 }
 @media (max-width: 639px) {
   :root { --header: 104px; }
-  .header-actions .pill { display: none; }
+  .masthead .pill { display: none; }
   .section-menu { gap: 8px; }
-  .motion-switch span { right: 0; left: auto; transform: translateY(8px); z-index: 3; }
-  .motion-switch:is(:hover,:focus-visible) span { transform: none; }
   .masthead .brand { font-size: clamp(16px,4.9vw,21px); gap: 6px; }
   .masthead .brand small { font-size: clamp(7px,2.25vw,10px); }
   .masthead .brand img { width: 36px; }
-  .masthead-inner { width: 93%; }
+  .masthead-inner { width: 93%; justify-content: center; }
   .scene { padding-top: 35px; }
   .plant, .headphones { width: min(21%, 100px); top: 2%; }
   .plant button::after, .headphones button::after { bottom: 13%; }
@@ -235,7 +229,7 @@ main:not(.home) h1 em { color: var(--pine); }
 @keyframes connect { from { scale: 1 0; } }
 @keyframes turn-page { from { rotate: -9deg; scale: .85; } to { rotate: 4deg; scale: 1.05; } }
 @media (prefers-reduced-motion: no-preference) {
-  html:not(.reduce-motion) {
+  html {
     .brand:hover img { rotate: -10deg; }
     .inline-action:hover svg, .pill:hover svg:last-child { transform: translateX(4px); }
     .pill:hover { transform: translateY(-3px); }
@@ -277,9 +271,5 @@ main:not(.home) h1 em { color: var(--pine); }
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .motion-switch { display: none; }
   html, *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-}
-html.reduce-motion, .reduce-motion *, .reduce-motion *::before, .reduce-motion *::after {
-  animation: none !important; transition: none !important; scroll-behavior: auto !important;
 }

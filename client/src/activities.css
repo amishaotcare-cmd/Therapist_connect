@@ -173,7 +173,7 @@
 @keyframes kite { from { translate: -25px 36px; rotate: -20deg; } 70% { translate: 5px -6px; rotate: 7deg; } }
 @keyframes pulse-heart { 0% { scale: .2; } 52% { scale: 1.15; } 75% { scale: .9; } }
 @media (prefers-reduced-motion: no-preference) {
-  html:not(.reduce-motion) {
+  html {
     .entered .display em::after, .service-goal.entered::before { animation: slide-mark .85s .2s var(--ease) backwards; }
     .service-goal.entered .goal-no { animation: unfurl .6s .25s var(--ease) backwards; }
     .activity-stage button:hover svg { rotate: -360deg; }
@@ -209,4 +209,3 @@
 @media (prefers-reduced-motion: reduce) {
   .activity-stage button { display: none; }
 }
-.reduce-motion .activity-stage button { display: none; }

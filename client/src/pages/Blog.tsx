@@ -19,11 +19,11 @@ export function ReadingList() {
     async function load() {
       let results: Article[] = [];
       try {
-        const response = await fetch("/api/articles?v=2", { signal: controller.signal });
+        const response = await fetch("/api/articles?v=3", { signal: controller.signal });
         const data = response.ok ? await response.json() : [];
         if (Array.isArray(data)) results = data;
       } catch {
-        // Show the publisher fallback if the feed is unavailable.
+        // Show the empty state if the feed is unavailable.
       }
       if (controller.signal.aborted) return;
       contactTop.current = document.getElementById("contact")?.getBoundingClientRect().top;
@@ -68,8 +68,7 @@ export function ReadingList() {
         <h2 className="display mb-5">Research &amp; <em>reading</em></h2>
         <p className="text-lg leading-relaxed text-muted-foreground">
           Explore articles and podcasts about everyday skills, school, and
-          rehabilitation. Links are selected automatically by headline
-          and open on the publisher’s website.
+          rehabilitation.
         </p>
         {articles && articles.length > 0 && (
           <div role="group" aria-label="Filter by audience" className="mt-7 flex flex-wrap justify-center gap-2">
@@ -93,10 +92,6 @@ export function ReadingList() {
       ) : articles.length === 0 ? (
         <div className="rounded-3xl bg-primary/5 p-8 text-center">
           <p role="status">No matching articles are available right now.</p>
-          <a href="https://www.sciencedaily.com/news/mind_brain/learning_disorders/"
-            className="mt-4 inline-flex items-center gap-2 font-semibold text-primary hover:underline">
-            Browse learning research on Science Daily <ArrowUpRight size={18} />
-          </a>
         </div>
       ) : (
         <div className="reading-grid">

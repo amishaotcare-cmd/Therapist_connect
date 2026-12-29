@@ -2,11 +2,6 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { XMLParser } from "fast-xml-parser";
 
 const publishers = {
-  "Science Daily": {
-    base: "https://www.sciencedaily.com/rss/mind_brain/",
-    paths: ["literacy.xml", "learning_disorders.xml", "add_and_adhd.xml", "autism.xml", "stroke.xml"],
-    article: /^https:\/\/www\.sciencedaily\.com\/releases\/\d{4}\/\d{2}\/\d+\.htm$/,
-  },
   "MedicalXpress.com": {
     base: "https://medicalxpress.com/rss-feed/",
     paths: [
@@ -85,7 +80,7 @@ function audiencesFor(title: string, category: string): Audience[] {
   return [...groups];
 }
 
-export function parseFeed(xml: string, source: Source = "Science Daily"): Article[] {
+export function parseFeed(xml: string, source: Source = "MedicalXpress.com"): Article[] {
   if (xml.length > 500_000 || /<!DOCTYPE/i.test(xml)) return [];
   const items = parser.parse(xml, true)?.rss?.channel?.item;
   if (!Array.isArray(items)) return [];
@@ -127,7 +122,7 @@ export function selectArticles(articles: Article[]) {
     if (count < 2) selected.push(article);
     else extras.push(article);
   }
-  return selected.concat(extras).slice(0, 12).sort(newest);
+  return selected.concat(extras).slice(0, 4).sort(newest);
 }
 
 async function readFeed(source: Source, path: string) {

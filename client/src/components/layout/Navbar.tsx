@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import { fullName } from "@/lib/practice";
 import { BookingLink } from "@/components/BookingLink";
-import { MotionToggle, useReadingPosition } from "./Motion";
+import { useReadingPosition } from "./Motion";
 import { navItems } from "./navigation";
 
 export function Brand() {
@@ -13,29 +13,64 @@ export function Brand() {
   );
 }
 
+// A critically damped spring carries the underline's velocity across quick section changes.
+function glide(value: number, speed: number, target: number, seconds: number) {
+  const rate = 16;
+  const offset = value - target;
+  const delta = (speed + rate * offset) * seconds;
+  const decay = Math.exp(-rate * seconds);
+  return {
+    value: target + (offset + delta) * decay,
+    speed: (speed - rate * delta) * decay,
+  };
+}
+
 export function Navbar() {
   const active = useReadingPosition(navItems.map(item => item.href).join(","), .29);
   const nav = useRef<HTMLElement>(null);
+  const position = useRef({ x: 0, width: 0, vx: 0, vw: 0 });
 
   useLayoutEffect(() => {
     const strip = nav.current;
     const current = strip?.querySelector<HTMLElement>("[aria-current]");
-    if (!strip || !current) return;
-    function measure() {
-      if (!strip || !current) return;
+    const mark = strip?.querySelector<SVGSVGElement>(".menu-mark");
+    if (!strip || !current || !mark) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    let previous = performance.now();
+    const measure = () => {
       const left = current.offsetLeft;
       const width = current.offsetWidth;
-      strip.style.setProperty("--mark-x", `${left}px`);
-      strip.style.setProperty("--mark-width", `${width}px`);
       if (left < strip.scrollLeft || left + width > strip.scrollLeft + strip.clientWidth) {
         strip.scrollLeft = left + (width - strip.clientWidth) / 2;
       }
-    }
+      cancelAnimationFrame(frame);
+      const move = (now: number) => {
+        const dt = Math.max(0, now - previous) / 1000;
+        previous = now;
+        const p = position.current;
+        const x = glide(p.x, p.vx, left, dt);
+        const w = glide(p.width, p.vw, width, dt);
+        const settled = Math.abs(x.value - left) + Math.abs(w.value - width) < .1 &&
+          Math.abs(x.speed) + Math.abs(w.speed) < 2;
+        if (reduced.matches || !p.width || settled) {
+          position.current = { x: left, width, vx: 0, vw: 0 };
+        } else {
+          position.current = { x: x.value, width: w.value, vx: x.speed, vw: w.speed };
+          frame = requestAnimationFrame(move);
+        }
+        mark.style.transform = `translateX(${position.current.x}px) scaleX(${position.current.width / 100})`;
+      };
+      move(performance.now());
+    };
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(strip);
     observer.observe(current);
-    return () => observer.disconnect();
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+    };
   }, [active]);
 
   return (
@@ -52,10 +87,7 @@ export function Navbar() {
             <path d="M2 8Q45 0 98 4M23 9Q63 4 92 6" />
           </svg>
         </nav>
-        <div className="header-actions">
-          <MotionToggle />
-          <BookingLink />
-        </div>
+        <BookingLink />
       </div>
       <div aria-hidden="true" className="scroll-trace" />
     </header>

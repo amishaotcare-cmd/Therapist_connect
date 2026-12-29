@@ -39,5 +39,33 @@ test("keeps the newest unique articles and limits each topic", () => {
     { ...base, title: "Fourth", link: "d", published: 7 },
     { ...base, title: "Motor skills", category: "Everyday skills", link: "f", published: 1 },
   ]);
-  assert.deepEqual(articles.map(article => article.title), ["Fourth", "Third", "Motor skills"]);
+  assert.deepEqual(articles.map(article => article.title), ["Fourth", "Third", "Second", "Motor skills"]);
+});
+
+test("credits each publisher, validates its links and assigns audiences from headings", () => {
+  const medical = feed("Parents support young children in stroke recovery", "https://medicalxpress.com/news/2026-12-recovery.html");
+  const school = feed("Handwriting &#38; school skills", "https://www.otschoolhouse.com/single-post/ots-214");
+  const [article] = parseFeed(medical, "MedicalXpress.com");
+  assert.equal(article.source, "MedicalXpress.com");
+  assert.deepEqual(article.audiences, ["Children", "Caregivers"]);
+  assert.deepEqual(parseFeed(medical, "OT Schoolhouse"), []);
+  assert.deepEqual(parseFeed(school, "MedicalXpress.com"), []);
+  const [episode] = parseFeed(school, "OT Schoolhouse");
+  assert.equal(episode.title, "Handwriting & school skills");
+  assert.ok(episode.audiences.includes("Teens"));
+  assert.ok(parseFeed(feed("Support after stroke recovery"))[0].audiences.includes("Adults"));
+  assert.deepEqual(parseFeed(feed("Stimulants and ADHD in school")), []);
+});
+
+test("balances topics before filling the twelve available spaces", () => {
+  const [base] = parseFeed(feed("Handwriting"));
+  const articles = Array.from({ length: 20 }, (_, index) => ({
+    ...base, link: `url${index}`, title: `title${index}`,
+    published: index, category: String(Math.floor(index / 4)),
+  }));
+  const selected = selectArticles(articles);
+  assert.equal(selected.length, 12);
+  for (let category = 0; category < 5; category++) {
+    assert.ok(selected.filter(a => a.category === String(category)).length >= 2);
+  }
 });

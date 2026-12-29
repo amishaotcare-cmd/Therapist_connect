@@ -1,0 +1,212 @@
+/* Illustrated everyday activities */
+.home .display em::after {
+  content: ""; position: absolute; inset: auto 0 -.06em; height: .14em;
+  border-top: .06em solid #efb445; border-radius: 50%; transform: rotate(-2deg); transform-origin: left;
+}
+.age-jumps a { transition: box-shadow .35s; }
+.age-jumps a[aria-current] { box-shadow: inset 0 0 0 1.5px #36665b; }
+.audience-grid { display: grid; gap: clamp(28px,4vw,62px); margin-top: 46px; }
+.age-story {
+  position: relative; overflow: clip; display: grid; grid-template-columns: 40% 1fr; align-items: start;
+  gap: 6%; padding: clamp(26px,3.9vw,64px); border-radius: clamp(28px,3.5vw,56px);
+  scroll-margin-top: 20px; --pen: #a8502c;
+}
+.age-story::before { border-radius: inherit; }
+.age-story.teens { grid-template-columns: 1fr 40%; --pen: #73599a; }
+.age-story.teens .audience-card { grid-area: 1/2; }
+.age-story.adults { --pen: #236859; }
+.audience-card { position: relative; }
+.age-caption h3 { font: 460 clamp(42px,4.1vw,64px)/1.1 var(--serif); letter-spacing: -.047em; }
+.age-caption p { font-size: clamp(16px,1.28vw,19px); margin-top: 14px; line-height: 1.6; }
+.activity-stage { position: relative; margin: 16px auto 0; width: min(100%, 415px); }
+.teens .activity-stage { padding-top: 15px; }
+.teens .activity-stage button { margin-top: 8px; }
+.activity-stage svg:not(.lucide) { width: 100%; overflow: visible; filter: drop-shadow(0 8px 7px #70471517); }
+.activity-stage button {
+  display: flex; justify-content: center; align-items: center; width: 100%; min-height: 44px;
+  gap: 9px; line-height: 1; font: 600 clamp(21px,1.8vw,26px) var(--script); color: var(--pen);
+}
+.activity-stage button::before { content: ""; position: absolute; inset: 0; border-radius: 26px; }
+.activity-stage button svg { transition: rotate .65s var(--ease); }
+.goal-list { align-self: center; }
+.service-goal {
+  padding-block: clamp(24px,2.2vw,34px); position: relative; display: flex;
+  align-items: start; gap: clamp(12px,1.45vw,24px);
+}
+.service-goal:first-child { padding-top: 0; }
+.service-goal:last-child { padding-bottom: 0; }
+.service-goal+.service-goal::before {
+  position: absolute; top: 0; left: 0; content: ""; width: 100%; height: 1px;
+  background: #314e463d; transform-origin: left;
+}
+.goal-no {
+  flex: none; font: 600 22px/1 var(--script); color: var(--pen); background: #fffaf09c;
+  border-radius: 56% 44% 57% 43% / 43% 55% 45% 57%; padding: 10px;
+}
+.service-goal h4 { margin-bottom: 12px; font-size: clamp(22px,2.05vw,30px); line-height: 1.22; text-wrap: balance; }
+.service-goal p, .principle p { color: #354f49; line-height: 1.68; font-size: clamp(16px,1.23vw,18px); }
+@media (min-width: 850px) and (min-height: 700px) {
+  .audience-card { position: sticky; top: calc(var(--header) + 40px); }
+}
+@media (max-width: 849px) {
+  .age-story, .age-story.teens { grid-template-columns: 1fr; padding: clamp(22px,5vw,42px); gap: 32px; }
+  .age-story.teens .audience-card { grid-area: auto; }
+  .audience-card { display: grid; grid-template-columns: 1fr 46%; gap: 4%; align-items: center; }
+  .activity-stage { margin-top: 0; }
+}
+@media (max-width: 600px) {
+  .audience-card { display: block; }
+  .activity-stage { margin-top: 12px; width: min(90%,300px); }
+  .service-goal { display: block; padding-block: 22px; }
+  .goal-no { float: left; font-size: 18px; margin: 0 10px 4px 0; padding: 5px 7px; }
+  .service-goal h4 { display: flow-root; }
+  .service-goal p { clear: both; }
+}
+
+/* A spiral notebook follows the principle in view. */
+#approach {
+  padding: clamp(50px,6vw,100px) 0 clamp(96px,9vw,155px);
+  background: radial-gradient(#4366541c 1px, transparent 1px) 0 0 / 21px 21px, #edf1e6;
+  border-radius: 50% 50% 0 0 / 3% 3% 0 0;
+}
+.session-banner { margin-top: -48px; position: relative; }
+.approach-flow {
+  margin-top: clamp(48px,5vw,82px); display: grid; grid-template-columns: 42% 1fr;
+  align-items: start; gap: 8%;
+}
+.approach-note { position: sticky; top: calc(var(--header) + max(42px, 14vh)); padding: 20px 13% 30px 6%; }
+.sketchbook {
+  position: relative; aspect-ratio: 1.09; border-radius: 16px;
+  transform: rotate(-5deg); background: #d59738;
+  box-shadow: 3px 6px 0 #ac6929, 8px 20px 28px #59451c32;
+  perspective: 950px;
+}
+.sketchbook::before, .notebook-paper {
+  position: absolute; content: ""; inset: 1.5% 1.7% 4% 1%; border-radius: 13px;
+  box-shadow: 1px 3px #d1b48a, 1px 5px #fff9df, 1px 7px #c1a879, 2px 9px #fff5d9;
+  background: #fff8e7;
+}
+.notebook-paper {
+  z-index: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;
+  padding: 5% 5% 5% 10%; gap: 5%; transform-origin: left;
+  background: linear-gradient(90deg,#d5776640,#d5776640) 10% 0 / 1px 100% no-repeat,
+              repeating-linear-gradient(transparent 0 24px, #afcbb95c 24px 25px), #fffcf2;
+}
+.notebook-paper span { font: 600 clamp(21px,2.3vw,34px)/1 var(--script); text-align: center; }
+.sketch { width: 83%; overflow: visible; }
+.rings { position: absolute; inset: 5% auto 8% -4%; width: 11%; display: flex; flex-direction: column; justify-content: space-between; z-index: 2; }
+.rings i { width: 100%; height: 3.4%; box-shadow: 1px 2px 3px #55432f55; border-radius: 12px; background: linear-gradient(#4b4937,#f3db9c 32%,#bb8e40 55%,#51452e); }
+.page-tabs { position: absolute; top: 7%; left: 97%; height: 83%; width: 16%; display: flex; flex-direction: column; justify-content: space-around; }
+.page-tabs a {
+  background: #ffca67; border-radius: 0 12px 12px 0; height: 22%; padding-left: 16%;
+  display: grid; place-items: center; font: 600 23px var(--script);
+  box-shadow: 1px 2px 3px #65492935; transition: translate .4s var(--ease);
+}
+.page-tabs a:nth-child(2) { background: #f4a581; }
+.page-tabs a:nth-child(3) { background: #acd5b1; }
+.page-tabs a:nth-child(4) { background: #c8bbe5; }
+.page-tabs a:is(:hover,[aria-current]) { translate: 12% 0; text-decoration: underline; text-underline-offset: 4px; }
+.principle {
+  --dot: clamp(48px,4.5vw,66px); position: relative; display: flex; gap: clamp(16px,2vw,30px);
+  align-items: start; padding-bottom: clamp(54px,7vw,110px); scroll-margin-top: 12vh;
+}
+.principle:last-child { padding-bottom: 0; }
+@media (min-width: 850px) and (min-height: 601px) {
+  .principle:last-child { min-height: min(30vw, 400px); }
+}
+.principle:not(:last-child)::before {
+  position: absolute; content: ""; top: var(--dot); bottom: 0; left: calc(var(--dot) / 2);
+  border-left: 2px dashed #72a18a; transform-origin: top;
+}
+.marker {
+  flex: none; width: var(--dot); aspect-ratio: 1; display: grid; place-items: center;
+  border: 1px solid #b9d0bb; color: var(--pine); background: #fffcef;
+  border-radius: 50%; font: 600 clamp(22px,2.2vw,32px) var(--script); transition: background-color .45s, color .45s, box-shadow .45s;
+}
+.principle[data-active=true] .marker { color: white; background: var(--pine); box-shadow: 0 0 0 5px #afceb5; }
+.principle h3 { font: 480 clamp(26px,2.4vw,38px)/1.15 var(--serif); letter-spacing: -.038em; margin: 7px 0 18px; }
+.inline-sketch { display: none; }
+@media (max-width: 849px), (max-height: 600px) {
+  .approach-flow { display: block; max-width: 660px; }
+  .approach-note { display: none; }
+  .inline-sketch {
+    display: grid; place-items: center; width: min(210px,88%); padding: 16px; margin-bottom: 24px; rotate: -4deg;
+    background: #fffdf1; box-shadow: 1px 4px 0 #d6d7bb, 2px 6px 15px #937c5424;
+  }
+  .inline-sketch::before { content: ""; position: absolute; top: -8px; background: #f5c365ac; width: 36%; height: 20px; rotate: 6deg; }
+  .principle { --dot: 40px; }
+  #approach { border-radius: 50% 50% 0 0 / 1% 1% 0 0; }
+}
+
+/* Each illustration animates in parts, then rests until replayed. */
+.activity-stage :is(.toy-ring,.wheel,.pop-lines,.morning-sun,.houseplant path), .sketch :is(g,path) {
+  transform-box: fill-box; transform-origin: center;
+}
+.activity-stage .planner-pen { transform-box: view-box; transform-origin: 301px 260px; }
+.toy-ring.piece-4 { --fall: -35px; }
+.activity-stage .piece-0 { --delay: .03s; }
+.activity-stage .piece-1 { --delay: .34s; }
+.activity-stage .piece-2 { --delay: .65s; }
+.activity-stage .piece-3 { --delay: .96s; }
+.activity-stage .piece-4 { --delay: 1.27s; }
+@keyframes slide-mark { from { scale: 0 1; } to { scale: 1; } }
+@keyframes drop-ring {
+  0% { opacity: 0; translate: 0 var(--fall,-84px); rotate: -14deg; }
+  58% { opacity: 1; translate: 0 4px; rotate: 3deg; }
+  79% { translate: 0 -6px; rotate: -2deg; }
+}
+@keyframes park { from { opacity: 0; translate: 90px 0; } 72% { translate: -8px 0; opacity: 1; } }
+@keyframes roll { from { rotate: 180deg; } }
+@keyframes pencil {
+  0% { translate: -176px -126px; rotate: 37deg; }
+  12% { translate: -167px -118px; } 23% { translate: -154px -143px; rotate: 38deg; }
+  33% { translate: -170px -81px; } 44% { translate: -161px -73px; }
+  55% { translate: -147px -98px; rotate: 29deg; } 65% { translate: -164px -36px; }
+  76% { translate: -155px -29px; } 86% { translate: -141px -54px; rotate: 16deg; }
+  100% { translate: 0 0; rotate: 0deg; }
+}
+@keyframes sunrise { from { translate: 0 54px; scale: .55; opacity: 0; } }
+@keyframes grow { from { scale: .4; rotate: 30deg; } 70% { scale: 1.05; rotate: -6deg; } }
+@keyframes steam { 0% { opacity: 0; translate: 0 15px; } 55% { opacity: 1; translate: 4px -8px; } 90% { opacity: .1; translate: -3px -25px; } }
+@keyframes flip { from { transform: rotateY(-74deg); opacity: .2; } 72% { transform: rotateY(5deg); } }
+@keyframes hit { from { translate: 60px -35px; opacity: 0; } 72% { translate: -6px 4px; } }
+@keyframes kite { from { translate: -25px 36px; rotate: -20deg; } 70% { translate: 5px -6px; rotate: 7deg; } }
+@keyframes pulse-heart { 0% { scale: .2; } 52% { scale: 1.15; } 75% { scale: .9; } }
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.reduce-motion) {
+    .entered .display em::after, .service-goal.entered::before { animation: slide-mark .85s .2s var(--ease) backwards; }
+    .service-goal.entered .goal-no { animation: unfurl .6s .25s var(--ease) backwards; }
+    .activity-stage button:hover svg { rotate: -360deg; }
+    .playing .toy-ring { animation: drop-ring .65s var(--delay) ease-out backwards; }
+    .playing .toy-car, .playing .teacup { animation: park 1.15s .35s var(--ease) backwards; }
+    .playing .wheel { animation: roll .95s .35s var(--ease) backwards; }
+    .playing .pop-lines { animation: unfurl .55s 1.4s var(--ease) backwards; }
+    .playing .planner-pen { animation: pencil 2.25s ease-in-out backwards; }
+    .playing .tick { stroke-dasharray: 1; animation: draw .5s calc(var(--delay) * 2.3) ease-in-out backwards; }
+    .playing .morning-sun { animation: sunrise 1.5s var(--ease) backwards; }
+    .playing .houseplant path[class] { transform-origin: bottom; animation: grow 1.4s var(--ease) backwards; }
+    .playing .houseplant .leaf-two { animation-delay: .22s; }
+    .playing .houseplant .leaf-three { animation-delay: .44s; }
+    .playing .steam { animation: steam 1.85s calc(.6s + var(--delay)) ease-in-out 2 backwards; }
+    .principle.entered::before { animation: connect 1.2s .15s var(--ease) backwards; }
+    .approach-note.entered .notebook-paper { animation: flip .65s var(--ease) backwards; }
+    :is(.approach-note.entered .notebook-paper, .principle.entered) {
+      .ink-line { stroke-dasharray: 1; animation: draw 1.1s .28s var(--ease) backwards; }
+      .dart { animation: hit .55s .35s var(--ease) backwards; }
+      .kite { animation: kite 1.3s var(--ease) backwards; }
+      .sketch-pop { animation: unfurl .65s .12s var(--ease) backwards; }
+      .sketch-heart { animation: pulse-heart .85s .32s ease-out backwards; }
+    }
+    @supports (animation-timeline: view()) {
+      .age-story { view-timeline: --activity; }
+      .age-story .activity-stage { animation: settle linear both; animation-timeline: --activity; animation-range: entry 0% entry 70%; }
+      .age-story.teens { --angle: 6deg; }
+      .principle { view-timeline: --principle; }
+      .principle.entered::before { animation: connect linear both; animation-timeline: --principle; animation-range: cover 18% cover 63%; }
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .activity-stage button { display: none; }
+}
+.reduce-motion .activity-stage button { display: none; }

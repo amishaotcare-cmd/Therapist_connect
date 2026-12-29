@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 315 222">
+  <defs>
+    <linearGradient id="wood" x1=".08" y1="0" x2=".7" y2="1">
+      <stop stop-color="#fff" stop-opacity=".52"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#622611" stop-opacity=".04"/><stop offset="1" stop-color="#451609" stop-opacity=".24"/>
+    </linearGradient>
+    <radialGradient id="ball" cx=".26" cy=".24" r=".83"><stop stop-color="#ffdf88"/><stop offset=".55" stop-color="#efaa3d"/><stop offset=".91" stop-color="#cb7024"/><stop offset="1" stop-color="#ac5c29"/></radialGradient>
+    <path id="outer" d="M9 157A128 128 0 0 1 265 157"/>
+    <path id="inner" d="M32 157A105 105 0 0 1 242 157"/>
+    <path id="gold" d="M55 157A82 82 0 0 1 219 157"/>
+    <path id="mint" d="M78 157A59 59 0 0 1 196 157"/>
+    <path id="teal" d="M101 157A36 36 0 0 1 173 157"/>
+    <g id="arches" stroke-width="23" fill="none">
+      <use href="#outer" stroke="#d76749"/>
+      <use href="#inner" stroke="#f49e72"/>
+      <use href="#gold" stroke="#f9c451"/>
+      <use href="#mint" stroke="#94ba90"/>
+      <use href="#teal" stroke="#388e84"/>
+    </g>
+    <filter id="deep"><feComponentTransfer><feFuncR type="linear" slope=".72"/><feFuncG type="linear" slope=".68"/><feFuncB type="linear" slope=".67"/></feComponentTransfer></filter>
+    <filter id="texture"><feTurbulence type="fractalNoise" baseFrequency=".48 .055" numOctaves="3"/><feColorMatrix type="saturate" values="0"/><feComposite in2="SourceGraphic" operator="in"/><feBlend in2="SourceGraphic" mode="multiply"/></filter>
+  </defs>
+  <g transform="translate(16 15) rotate(-11 155 125)">
+    <g filter="url(#deep)">
+      <use href="#arches" x="14" y="14"/>
+      <use href="#arches" x="9" y="9"/>
+      <use href="#arches" x="4" y="4"/>
+    </g>
+    <use href="#arches"/>
+    <path d="M-2 157a139 139 0 0 1 278 0h-115a24 24 0 0 0-48 0Z" fill="url(#wood)"/>
+    <use href="#arches" filter="url(#texture)" opacity=".26"/>
+    <g stroke-width="2.1" stroke-linecap="round" fill="none" stroke="#672d20" opacity=".36">
+      <use href="#outer" transform="translate(12 15) scale(.91)"/>
+      <use href="#inner" transform="translate(15 18) scale(.89)"/>
+      <use href="#gold" transform="translate(19 22) scale(.86)"/>
+      <use href="#mint" transform="translate(27 31) scale(.804)"/>
+    </g>
+    <path d="M1 155A136 136 0 0 1 206 40M24 155A113 113 0 0 1 183 54M47 155A90 90 0 0 1 171 74M70 155A67 67 0 0 1 170 99M93 155A44 44 0 0 1 155 117" stroke="#fff5db" opacity=".46" stroke-width="2.5" fill="none"/>
+  </g>
+  <circle cx="245" cy="169" r="41" fill="url(#ball)"/>
+</svg>

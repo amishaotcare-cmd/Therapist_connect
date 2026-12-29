@@ -1,6 +1,5 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { AlertCircle } from "lucide-react";
-import { Link } from "wouter";
 
 export default function NotFound() {
   return (
@@ -16,9 +15,9 @@ export default function NotFound() {
 
           <p className="mt-4 text-sm text-gray-600">
             This page could not be found.{" "}
-            <Link href="/" className="text-primary underline">
+              <a href="/" className="text-primary underline">
               Return home
-            </Link>
+              </a>
           </p>
         </CardContent>
       </Card>

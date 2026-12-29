@@ -1,21 +1,13 @@
-import { Link } from "wouter";
-import { ArrowRight } from "lucide-react";
-import { approachIntro, fullName, languages } from "@/lib/practice";
-import profileImage from "@assets/4f546064-6edb-473d-bc4f-85645fe37baa_1768235206610.jpg";
+import { fullName, languages } from "@/lib/practice";
+import { Portrait } from "@/components/Portrait";
 
-export default function About() {
+export function Profile() {
   return (
-    <main className="mx-auto max-w-6xl px-5 py-12 sm:px-6 lg:px-8 lg:py-20">
-      <section className="grid items-center gap-9 md:grid-cols-[1fr_2fr] lg:gap-16">
-        <img
-          src={profileImage}
-          alt={fullName}
-          className="mx-auto aspect-[4/5] w-52 rounded-t-full rounded-b-3xl object-cover object-top md:w-full"
-        />
-        <div className="space-y-5 text-lg leading-relaxed text-muted-foreground">
-          <h1 className="text-4xl text-foreground lg:text-5xl">
-            Hi, I’m <span className="text-primary">{fullName}</span>
-          </h1>
+    <header className="grid items-center gap-9 md:grid-cols-[2fr_3fr] lg:gap-16">
+      <Portrait />
+      <div className="space-y-5 text-lg leading-relaxed text-muted-foreground" data-reveal="">
+          <span className="eyebrow">Meet your therapist</span>
+          <h2 className="display text-foreground">Hi, I’m <em>{fullName}</em></h2>
           <p>
             I’m an occupational therapist with a Bachelor of Occupational
             Therapy from OT School &amp; Centre, TNMC.
@@ -33,15 +25,7 @@ export default function About() {
             alongside families, caregivers, and teachers to make sure the
             strategies we explore can become part of everyday life.
           </p>
-        </div>
-      </section>
-      <section className="mt-12 rounded-3xl bg-primary/5 p-6 sm:p-10">
-        <h2 className="mb-4 text-3xl">How we work together</h2>
-        <p className="max-w-3xl text-lg leading-relaxed text-muted-foreground">{approachIntro}</p>
-        <Link href="/approach" className="mt-5 inline-flex items-center gap-2 font-bold text-primary hover:underline">
-          More about my approach <ArrowRight size={18} />
-        </Link>
-      </section>
-    </main>
+      </div>
+    </header>
   );
 }

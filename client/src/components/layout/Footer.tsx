@@ -1,23 +1,17 @@
-import { Link } from "wouter";
 import { Mail, MapPin } from "lucide-react";
 import { email, fullName, homeVisitCity, languages } from "@/lib/practice";
 import { navItems } from "./navigation";
+import { Brand } from "./Navbar";
+import { BookingLink } from "@/components/BookingLink";
 
 export function Footer() {
   return (
-    <footer className="bg-primary/5 pt-16 pb-8">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <footer className="pt-16 pb-8">
+      <div className="shell">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
           {/* Brand */}
           <div className="space-y-4">
-            <div className="flex items-center gap-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-white">
-                <span className="font-heading font-bold">AM</span>
-              </div>
-              <span className="font-heading text-xl font-bold text-primary">
-                {fullName}
-              </span>
-            </div>
+            <Brand />
             <p className="text-muted-foreground leading-relaxed max-w-sm">
               Occupational therapy for children, teens, and adults.
               Sessions available in {languages}.
@@ -32,13 +26,13 @@ export function Footer() {
             <ul className="space-y-3">
               {navItems.map((link) => (
                 <li key={link.href}>
-                  <Link
+                  <a
                     href={link.href}
                     className="text-muted-foreground hover:text-primary transition-colors flex items-center gap-2"
                   >
                     <span className="h-1.5 w-1.5 rounded-full bg-secondary"></span>
                     {link.name}
-                  </Link>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -67,6 +61,7 @@ export function Footer() {
                   Online consultations
                 </span>
               </li>
+              <li><BookingLink compact /></li>
             </ul>
           </div>
         </div>

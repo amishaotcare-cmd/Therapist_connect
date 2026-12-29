@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 315">
+  <defs>
+    <linearGradient id="pot" x1="0" x2="1" y1=".35" y2=".45">
+      <stop stop-color="#c2613a"/><stop offset=".17" stop-color="#ee9161"/><stop offset=".36" stop-color="#f7a273"/><stop offset=".6" stop-color="#e98053"/><stop offset=".86" stop-color="#c96038"/><stop offset="1" stop-color="#9f492f"/>
+    </linearGradient>
+    <linearGradient id="lip" x2=".1" y2="1"><stop stop-color="#75351e" stop-opacity=".58"/><stop offset="1" stop-color="#ac502e" stop-opacity="0"/></linearGradient>
+    <linearGradient id="leaf" x2="1" y2=".6">
+      <stop stop-color="#a3c686"/><stop offset=".48" stop-color="#6b9c62"/><stop offset="1" stop-color="#265f43"/>
+    </linearGradient>
+    <linearGradient id="dark" x2=".8" y2=".7"><stop stop-color="#6da772"/><stop offset=".57" stop-color="#347751"/><stop offset="1" stop-color="#184939"/></linearGradient>
+    <linearGradient id="young" x2=".7" y2=".8"><stop stop-color="#c0d786"/><stop offset=".6" stop-color="#89af58"/><stop offset="1" stop-color="#407336"/></linearGradient>
+    <g id="sprig">
+      <path d="M0 0C-43-5-44-65-2-103 28-77 51-19 0 0"/>
+      <path d="M0 0Q-12-54-2-103C28-77 51-19 0 0" fill="#123c2c" opacity=".18"/>
+      <g stroke="#dbe2a4" stroke-linecap="round" fill="none">
+        <path d="M0 0Q-12-54-2-101" stroke-width="1.9" opacity=".7"/>
+        <path d="M-3-18Q-25-28-30-45M-5-37Q-19-43-27-60M-6-57Q-16-63-19-75M-3-24Q13-32 24-54M-6-45Q11-54 17-69M-6-64Q3-70 9-83" opacity=".35"/>
+      </g>
+    </g>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".69" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComposite in2="SourceGraphic" operator="in"/><feBlend in2="SourceGraphic" mode="multiply"/></filter>
+  </defs>
+  <g transform="rotate(-10 135 148)">
+    <path d="M68 191q72-19 144 0l-19 96c-2 18-99 20-104 1Z" fill="url(#pot)"/>
+    <path d="M71 204q70 12 139-1l-6 32q-81-8-126 2Z" fill="url(#lip)"/>
+    <path d="M62 179v24c0 19 156 19 156 0v-24Z" fill="url(#pot)" stroke="#a75333" stroke-width="1"/>
+    <ellipse cx="140" cy="180" rx="78" ry="14" fill="#fcaf87"/>
+    <ellipse cx="140" cy="180" rx="69" ry="10" fill="#804029"/>
+    <ellipse cx="139" cy="183" rx="63" ry="7" fill="#512e20"/>
+    <g fill="none" stroke="#3f6741" stroke-width="4.5">
+      <path d="M139 186Q155 125 126 62M140 184Q121 117 83 98M135 184Q103 143 73 140M145 184Q170 135 215 131M147 179Q152 107 194 84"/>
+    </g>
+    <use href="#sprig" fill="url(#leaf)" transform="translate(140 111) rotate(-12) scale(1.05 .99)"/>
+    <use href="#sprig" fill="url(#young)" transform="translate(170 113) rotate(40) scale(.87 1.02)"/>
+    <use href="#sprig" fill="url(#dark)" transform="translate(119 129) rotate(-47) scale(1.1 1.15)"/>
+    <use href="#sprig" fill="url(#dark)" transform="translate(170 150) rotate(74) scale(1.18 1.01)"/>
+    <use href="#sprig" fill="url(#leaf)" transform="translate(106 152) rotate(-89) scale(.93 .93)"/>
+    <use href="#sprig" fill="url(#young)" transform="translate(142 166) rotate(15) scale(.87 .85)"/>
+    <use href="#sprig" fill="url(#dark)" transform="translate(135 165) rotate(-105) scale(.81 .72)"/>
+    <path d="M82 239q57 15 117 0M83 248q57 15 115 0" fill="none" stroke="#ffe4bb" stroke-width="2.7" opacity=".76"/>
+    <path d="M68 191q72 19 144 0l-19 96c-2 18-99 20-104 1Z" opacity=".17" filter="url(#grain)" fill="#be7959"/>
+  </g>
+</svg>

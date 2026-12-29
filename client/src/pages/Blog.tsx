@@ -1,76 +1,67 @@
-import { Baby, Hand, Laptop, Headphones } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowUpRight } from "lucide-react";
+import type { Article } from "../../../api/articles";
 
-// Mock blog data
-const blogPosts = [
-  {
-    id: 1,
-    title: "5 Signs Your Child Might Need Occupational Therapy",
-    excerpt:
-      "Understanding the early indicators of sensory processing issues or motor delays can help you seek support sooner.",
-    category: "Pediatrics",
-    icon: Baby,
-    color: "text-amber-800 bg-amber-50",
-  },
-  {
-    id: 2,
-    title: "Simple Fine Motor Activities for Home",
-    excerpt:
-      "You don't need fancy equipment. Here are everyday household items you can use to strengthen little fingers.",
-    category: "Activities",
-    icon: Hand,
-    color: "text-primary bg-primary/10",
-  },
-  {
-    id: 3,
-    title: "Managing Sensory Overload in Public Places",
-    excerpt:
-      "Strategies for parents to help their children stay regulated in busy environments like malls or parks.",
-    category: "Sensory",
-    icon: Headphones,
-    color: "text-purple-700 bg-purple-50",
-  },
-  {
-    id: 4,
-    title: "Ergonomics for Remote Work",
-    excerpt:
-      "Tips for adults to set up a home workspace that prevents strain and promotes better posture.",
-    category: "Adults",
-    icon: Laptop,
-    color: "text-blue-700 bg-blue-50",
-  },
-];
+const dateFormat = new Intl.DateTimeFormat("en-IN", {
+  day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata",
+});
 
 export default function Blog() {
-  return (
-    <main className="pt-12 pb-24">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mx-auto text-center mb-16">
-          <h1 className="font-heading text-4xl md:text-5xl font-bold text-foreground mb-6">
-            Resources & Insights
-          </h1>
-          <p className="text-lg text-muted-foreground">
-            Article previews on everyday skills and independence.
-          </p>
-        </div>
+  const [articles, setArticles] = useState<Article[] | null>(null);
 
-        <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2">
-          {blogPosts.map((post) => (
-            <article
-              key={post.id}
-              className="rounded-3xl border bg-white p-7 shadow-sm"
-            >
-              <div
-                className={`mb-4 inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm font-semibold ${post.color}`}
-              >
-                <post.icon size={18} />
-                {post.category}
+  useEffect(() => {
+    const controller = new AbortController();
+    async function load() {
+      try {
+        const response = await fetch("/api/articles", { signal: controller.signal });
+        const data = response.ok ? await response.json() : [];
+        setArticles(Array.isArray(data) ? data : []);
+      } catch {
+        if (!controller.signal.aborted) setArticles([]);
+      }
+    }
+    load();
+    return () => controller.abort();
+  }, []);
+
+  return (
+    <main className="mx-auto max-w-6xl px-5 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <header className="mx-auto mb-10 max-w-2xl text-center">
+        <h1 className="mb-5 text-4xl md:text-5xl">Research &amp; reading</h1>
+        <p className="text-lg leading-relaxed text-muted-foreground">
+          Explore research on school skills, attention, sensory needs, and
+          rehabilitation. Articles are selected automatically by headline
+          and open on Science Daily.
+        </p>
+      </header>
+
+      {articles === null ? (
+        <p role="status" className="text-center">Loading articles…</p>
+      ) : articles.length === 0 ? (
+        <div className="rounded-3xl bg-primary/5 p-8 text-center">
+          <p role="status">No matching articles are available right now.</p>
+          <a href="https://www.sciencedaily.com/news/mind_brain/learning_disorders/"
+            className="mt-4 inline-flex items-center gap-2 font-semibold text-primary hover:underline">
+            Browse learning research on Science Daily <ArrowUpRight size={18} />
+          </a>
+        </div>
+      ) : (
+        <div className="grid gap-5 md:grid-cols-2">
+          {articles.map(({ title, link, published, category }) => (
+            <a key={link} href={link} className="group flex flex-col rounded-3xl border bg-white p-6 transition-colors hover:border-primary focus-visible:outline-primary sm:p-8">
+              <div className="mb-4 flex items-center justify-between gap-3 text-primary">
+                <span className="rounded-full bg-primary/10 px-3 py-1 text-sm font-semibold">{category}</span>
+                <ArrowUpRight aria-hidden="true" />
               </div>
-              <h2 className="mb-3 text-xl">{post.title}</h2>
-              <p className="text-muted-foreground">{post.excerpt}</p>
-            </article>
+              <h2 className="mb-6 text-xl leading-snug group-hover:text-primary group-hover:underline">{title}</h2>
+              <div className="mt-auto flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground">
+                <span>Source: Science Daily</span>
+                <time dateTime={new Date(published).toISOString()}>{dateFormat.format(published)}</time>
+              </div>
+            </a>
           ))}
         </div>
-      </div>
+      )}
     </main>
   );
 }

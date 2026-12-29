@@ -3,6 +3,7 @@ import { email, fullName, languages, sessionOptions } from "@/lib/practice";
 import { navItems } from "./navigation";
 import { Brand } from "./Navbar";
 import { BookingLink } from "@/components/BookingLink";
+import { InstagramLink } from "@/components/Instagram";
 
 export function Footer() {
   return (
@@ -61,6 +62,7 @@ export function Footer() {
                 <Video className="h-5 w-5 text-primary mt-0.5 shrink-0" />
                 {sessionOptions.online}
               </li>
+              <li><InstagramLink /></li>
               <li><BookingLink compact /></li>
             </ul>
           </div>

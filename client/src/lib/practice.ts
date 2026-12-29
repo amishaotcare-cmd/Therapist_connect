@@ -1,6 +1,8 @@
 export const shortName = "Dr. Amisha";
 export const fullName = `${shortName} Meshram`;
 export const email = "amisha.otcare@gmail.com";
+export const instagramHandle = "occupique";
+export const instagramUrl = `https://www.instagram.com/${instagramHandle}/`;
 export const homeVisitCity = "Nagpur";
 export const languages = "Hindi, Marathi, and English";
 export const sessionOptions = {

@@ -23,6 +23,8 @@
 .session-scene .laptop-lid, .session-scene .garden { transform-origin: center bottom; }
 .session-layout .reading { font-size: clamp(17px,1.25vw,19px); }
 #blog { padding-bottom: 0; }
+#instagram { margin-top: clamp(48px, 6vw, 90px); }
+#instagram h2 { font-size: clamp(32px, 4vw, 56px); margin-bottom: 18px; }
 .reading-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; }
 .reading-grid .article-link { padding: clamp(20px, 2vw, 30px); background: #fffdf8; }
 .reading-grid .article-link:nth-of-type(3n+2) { background: #f3f6ec; }

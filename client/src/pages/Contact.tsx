@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { Clock, Mail, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BookingLink } from "@/components/BookingLink";
+import { InstagramLink } from "@/components/Instagram";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { email, fullName, sessionOptions } from "@/lib/practice";
@@ -57,6 +58,7 @@ export function ContactDetails() {
               </a>
             </div>
           </section>
+          <InstagramLink />
           <section className="flex gap-4">
             <MapPin className="shrink-0 text-primary" />
             <div>

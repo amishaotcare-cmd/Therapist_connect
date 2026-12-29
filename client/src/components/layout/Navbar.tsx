@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from "react";
-import { fullName } from "@/lib/practice";
+import { Instagram } from "lucide-react";
+import { fullName, instagramHandle, instagramUrl } from "@/lib/practice";
 import { BookingLink } from "@/components/BookingLink";
 import { useReadingPosition } from "./Motion";
 import { navItems } from "./navigation";
@@ -87,7 +88,13 @@ export function Navbar() {
             <path d="M2 8Q45 0 98 4M23 9Q63 4 92 6" />
           </svg>
         </nav>
-        <BookingLink />
+        <div className="flex items-center gap-3">
+          <BookingLink />
+          <a className="header-instagram" href={instagramUrl} target="_blank" rel="noopener noreferrer"
+            aria-label={`Visit @${instagramHandle} on Instagram`} title={`@${instagramHandle} on Instagram`}>
+            <Instagram size={23} aria-hidden="true" />
+          </a>
+        </div>
       </div>
       <div aria-hidden="true" className="scroll-trace" />
     </header>

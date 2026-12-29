@@ -1,5 +1,6 @@
 import { fullName, languages } from "@/lib/practice";
 import { Portrait } from "@/components/Portrait";
+import { InstagramLink } from "@/components/Instagram";
 
 export function Profile() {
   return (
@@ -23,8 +24,9 @@ export function Profile() {
           <p>
             Sessions are available in {languages}. Where helpful, I also work
             alongside families, caregivers, and teachers to make sure the
-            strategies we explore can become part of everyday life.
+             strategies we explore can become part of everyday life.
           </p>
+          <InstagramLink label="Follow my work on Instagram" />
       </div>
     </header>
   );

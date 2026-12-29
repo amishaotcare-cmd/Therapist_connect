@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowRight, ArrowUp, Languages, MapPin, Video } from "lucide-react";
 import { BookingLink } from "@/components/BookingLink";
+import { InstagramFeed } from "@/components/Instagram";
 import { PaperPlane, SessionScene } from "@/components/HomeJourney";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { fullName, homeVisitCity, languages, serviceGroups } from "@/lib/practice";
@@ -157,6 +158,8 @@ export default function Home() {
       <section id="blog" className="shell section-space flow-inner" tabIndex={-1}>
         <ReadingList />
       </section>
+
+      <InstagramFeed />
 
       <section id="contact" className="shell flow-inner" tabIndex={-1}>
         <PaperPlane />

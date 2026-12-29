@@ -3,8 +3,10 @@ export const fullName = `${shortName} Meshram`;
 export const email = "amisha.otcare@gmail.com";
 export const homeVisitCity = "Nagpur";
 export const languages = "Hindi, Marathi, and English";
-export const onlineServices =
-  "Consultations, assessments, therapy sessions, guidance for parents and caregivers, and follow-ups";
+export const sessionOptions = {
+  home: `Home visit in ${homeVisitCity}`,
+  online: "Online therapy",
+};
 const bookingMessage = `Hi ${shortName}, I'm interested in a consultation`;
 export const whatsappBookingUrl = `https://wa.me/919372603538?text=${encodeURIComponent(bookingMessage)}`;
 

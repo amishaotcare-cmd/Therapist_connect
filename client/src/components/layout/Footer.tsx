@@ -1,5 +1,5 @@
-import { Mail, MapPin } from "lucide-react";
-import { email, fullName, homeVisitCity, languages } from "@/lib/practice";
+import { Mail, MapPin, Video } from "lucide-react";
+import { email, fullName, languages, sessionOptions } from "@/lib/practice";
 import { navItems } from "./navigation";
 import { Brand } from "./Navbar";
 import { BookingLink } from "@/components/BookingLink";
@@ -55,11 +55,11 @@ export function Footer() {
               </li>
               <li className="flex items-start gap-3 text-muted-foreground">
                 <MapPin className="h-5 w-5 text-primary mt-0.5 shrink-0" />
-                <span>
-                  Home Visits: {homeVisitCity}
-                  <br />
-                  Online consultations
-                </span>
+                {sessionOptions.home}
+              </li>
+              <li className="flex items-start gap-3 text-muted-foreground">
+                <Video className="h-5 w-5 text-primary mt-0.5 shrink-0" />
+                {sessionOptions.online}
               </li>
               <li><BookingLink compact /></li>
             </ul>

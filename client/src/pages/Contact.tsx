@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { BookingLink } from "@/components/BookingLink";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { email, fullName, homeVisitCity, languages, onlineServices } from "@/lib/practice";
+import { email, fullName, sessionOptions } from "@/lib/practice";
 
 export function ContactDetails() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
@@ -61,13 +61,10 @@ export function ContactDetails() {
             <MapPin className="shrink-0 text-primary" />
             <div>
               <h3 className="mb-1 text-2xl">Session options</h3>
-              <p className="text-muted-foreground">
-                <strong>Home visits:</strong> {homeVisitCity}
-                <br />
-                <strong>Online:</strong> {onlineServices}
-                <br />
-                <strong>Languages:</strong> {languages}
-              </p>
+              <ul className="list-disc space-y-1 pl-5 text-muted-foreground marker:text-primary">
+                <li>{sessionOptions.home}</li>
+                <li>{sessionOptions.online}</li>
+              </ul>
             </div>
           </section>
           <section className="flex gap-4">
@@ -95,11 +92,20 @@ export function ContactDetails() {
         >
           <h3 className="flex items-center justify-between gap-2 text-3xl">
             Send a message
-            <svg className={`envelope ${status}`} width="56" height="44" viewBox="0 0 56 44" aria-hidden="true">
-              <rect x="1" y="7" width="54" height="36" rx="5" fill="#dfa03c" />
-              <path d="M1 11Q1 7 6 7H50Q55 7 55 11L28 32Z" fill="#ffe0a4" />
-              <path d="M2 42L23 24 28 28 33 24 54 42" fill="#ffca6b" />
-              <path d="M28 33C11 22 24 16 28 23 32 16 45 22 28 33Z" fill="#b3513e" />
+            <svg className="message-bubbles" width="56" height="44" viewBox="0 0 56 44" aria-hidden="true">
+              <path fill="#f4bd58" d="M31 13H42a13 13 0 0 1 9 22l2 7-10-4H31a12.5 12.5 0 0 1 0-25Z" />
+              <path fill="#236859" stroke="#e9efe5" strokeWidth="2" strokeLinejoin="round"
+                d="M16 2H27a15 15 0 0 1 0 30H16L4 37l2-9A15 15 0 0 1 16 2Z" />
+              {status === "sent" ? (
+                <path d="m14 17 5 5 10-11" fill="none" stroke="#fff9e9" strokeWidth="3"
+                  strokeLinecap="round" strokeLinejoin="round" pathLength="1" strokeDasharray="1" />
+              ) : (
+                <g fill="#fff9e9">
+                  <circle cx="13" cy="17" r="2.4" />
+                  <circle cx="21.5" cy="17" r="2.4" />
+                  <circle cx="30" cy="17" r="2.4" />
+                </g>
+              )}
             </svg>
           </h3>
           <div>

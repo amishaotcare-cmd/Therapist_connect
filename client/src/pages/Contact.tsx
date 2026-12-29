@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { email, homeVisitCity, whatsappBookingUrl } from "@/lib/practice";
+import { email, homeVisitCity, languages, onlineServices, whatsappBookingUrl } from "@/lib/practice";
 
 export default function Contact() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
@@ -73,11 +73,13 @@ export default function Contact() {
           <Card className="flex gap-4 p-5 sm:p-7">
             <MapPin className="shrink-0 text-primary" />
             <div>
-              <h2 className="mb-1 text-lg">Service Areas</h2>
+              <h2 className="mb-1 text-lg">Session Options</h2>
               <p className="text-muted-foreground">
                 <strong>Home visits:</strong> {homeVisitCity}
                 <br />
-                <strong>Online:</strong> Worldwide
+                <strong>Online:</strong> {onlineServices}
+                <br />
+                <strong>Languages:</strong> {languages}
               </p>
             </div>
           </Card>
@@ -86,7 +88,7 @@ export default function Contact() {
             <div>
               <h2 className="mb-1 text-lg">Availability</h2>
               <p className="text-muted-foreground">
-                Monday – Saturday: 7:30 PM – 9:30 PM
+                Monday–Saturday: 9:00 AM – 6:00 PM IST
                 <br />
                 Sunday: By prior appointment only
               </p>

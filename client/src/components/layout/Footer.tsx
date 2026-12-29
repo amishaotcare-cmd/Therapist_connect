@@ -1,12 +1,12 @@
 import { Link } from "wouter";
 import { Mail, MapPin } from "lucide-react";
-import { email, homeVisitCity } from "@/lib/practice";
+import { email, homeVisitCity, languages } from "@/lib/practice";
 import { navItems } from "./navigation";
 
 export function Footer() {
   return (
     <footer className="bg-primary/5 pt-16 pb-8">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
           {/* Brand */}
           <div className="space-y-4">
@@ -19,8 +19,8 @@ export function Footer() {
               </span>
             </div>
             <p className="text-muted-foreground leading-relaxed max-w-sm">
-              Registered Occupational Therapist supporting children,
-              adolescents, and adults in their everyday activities.
+              Occupational therapy for children, teens, and adults.
+              Sessions available in {languages}.
             </p>
           </div>
 
@@ -64,7 +64,7 @@ export function Footer() {
                 <span>
                   Home Visits: {homeVisitCity}
                   <br />
-                  Online: Worldwide
+                  Online consultations
                 </span>
               </li>
             </ul>

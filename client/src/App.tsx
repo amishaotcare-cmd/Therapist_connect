@@ -19,9 +19,11 @@ export default function App() {
       navItems.find((item) => item.href === path)?.name ?? "Page Not Found";
     document.title =
       path === "/"
-        ? "Amisha Meshram | Occupational Therapy"
+        ? "Amisha Meshram | Occupational Therapy in Nagpur & Online"
         : `${title} | Amisha Meshram`;
-    window.scrollTo(0, 0);
+    const section = document.getElementById(window.location.hash.slice(1));
+    if (section) section.scrollIntoView();
+    else window.scrollTo(0, 0);
   }, [path]);
 
   return (

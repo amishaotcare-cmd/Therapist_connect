@@ -102,11 +102,17 @@ export default function Home() {
 
       <section className="bg-primary px-5 py-14 text-center text-white">
         <h2 className="mb-4 text-3xl sm:text-4xl">Online or at home</h2>
-        <p className="mx-auto max-w-2xl text-lg leading-relaxed">
-          I offer online assessments, therapy sessions, coaching for parents
-          and caregivers, and follow-ups. In {homeVisitCity}, I also visit
-          you at home to practise activities in your own space.
-        </p>
+        <div className="mx-auto max-w-3xl space-y-4 text-lg leading-relaxed">
+          <p>
+            I offer online consultations, assessments, therapy sessions, parent
+            and caregiver guidance, and follow-ups.
+          </p>
+          <p>
+            For families in {homeVisitCity}, I also offer home visits, bringing
+            therapy into your everyday environment and helping you work on
+            meaningful activities in the comfort of your own space.
+          </p>
+        </div>
         <Button asChild variant="secondary" className="mt-6 rounded-full px-6 py-3 text-base">
           <Link href="/contact">Contact me <ArrowRight /></Link>
         </Button>

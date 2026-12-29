@@ -4,7 +4,7 @@ export const email = "amisha.otcare@gmail.com";
 export const homeVisitCity = "Nagpur";
 export const languages = "Hindi, Marathi, and English";
 export const onlineServices =
-  "Assessments, therapy sessions, parent and caregiver coaching, and follow-ups";
+  "Consultations, assessments, therapy sessions, guidance for parents and caregivers, and follow-ups";
 const bookingMessage = `Hi ${shortName}, I'm interested in a consultation`;
 export const whatsappBookingUrl = `https://wa.me/919372603538?text=${encodeURIComponent(bookingMessage)}`;
 
@@ -14,9 +14,18 @@ export const serviceGroups = [
     title: "Children",
     summary: "Getting dressed, holding a pencil, joining in play, and feeling more comfortable in busy places.",
     goals: [
-      { title: "Handwriting and school tasks", text: "We practise using pencils, scissors, and other classroom tools through activities that build hand strength and coordination." },
-      { title: "Sensory needs and play", text: "We look at how sounds, textures, and movement affect your child and find ways to make play and transitions easier." },
-      { title: "Everyday self-care", text: "We break tasks like fastening buttons, eating with a spoon, or brushing teeth into steps your child can practise at home." },
+      {
+        title: "Handwriting and school activities",
+        text: "We explore ways to make writing, drawing and classroom activities easier through meaningful tasks that develop hand skills, coordination and confidence.",
+      },
+      {
+        title: "Sensory experiences and play",
+        text: "We explore how sounds, textures, movement and different environments affect your child’s everyday experiences, and find ways to make play, transitions and daily activities more comfortable.",
+      },
+      {
+        title: "Everyday self-care",
+        text: "We break down activities like dressing, fastening buttons, eating and brushing teeth into manageable steps your child can practise and gradually become more independent with.",
+      },
     ],
   },
   {
@@ -24,19 +33,41 @@ export const serviceGroups = [
     title: "Teens",
     summary: "Planning schoolwork, navigating friendships, managing strong emotions, and building independent routines.",
     goals: [
-      { title: "Attention and planning", text: "We try ways to keep track of assignments, break down projects, and get started on tasks." },
-      { title: "Friendships and emotions", text: "We practise joining conversations, recognising signs of overwhelm, and choosing a way to take a break or ask for help." },
-      { title: "Independence at home", text: "We build routines around goals you choose, such as packing for school or managing your morning with fewer reminders." },
+      {
+        title: "Attention and planning",
+        text: "We explore strategies to organise assignments, break down projects, manage time and get started on tasks.",
+      },
+      {
+        title: "Friendships and emotions",
+        text: "We work on navigating social situations, recognising emotions and signs of overwhelm, and finding ways to communicate needs, take breaks and seek support.",
+      },
+      {
+        title: "Independence and daily routines",
+        text: "We build routines around goals that matter to you, whether that’s managing mornings, organising personal belongings or taking on more responsibilities at home.",
+      },
     ],
   },
   {
     id: "adults",
     title: "Adults",
-    summary: "Using your hands after an injury, managing personal care, and getting back to household tasks and work.",
+    summary: "Making everyday movements easier, supporting mental health, managing energy, and returning to work and other roles.",
     goals: [
-      { title: "Hand and arm coordination", text: "We work on reaching, gripping, and handling everyday objects, from holding a cup to turning a key." },
-      { title: "Personal care and home tasks", text: "We practise tasks like dressing or preparing a meal and explore ways to make them easier in your own space." },
-      { title: "Returning to work", text: "We look at your work tasks and try adjustments to your workspace, posture, and daily schedule." },
+      {
+        title: "Movement and everyday activities",
+        text: "We work on movement, strength, coordination and using everyday objects, with a focus on making activities like dressing, cooking and managing things around the home easier.",
+      },
+      {
+        title: "Mental health and daily well-being",
+        text: "We explore how stress, low mood, anxiety, overwhelm and changes in mental health affect everyday life. Together, we work on routines, coping strategies and reconnecting with activities that feel meaningful.",
+      },
+      {
+        title: "Routines, energy and independence",
+        text: "We look at everyday patterns, managing energy, planning activities and finding a balance between responsibilities, rest and things you enjoy.",
+      },
+      {
+        title: "Returning to work and other roles",
+        text: "Whether you’re recovering from an injury or navigating changes in your mental health, we explore ways to manage work, adapt tasks and gradually return to roles that matter to you.",
+      },
     ],
   },
 ] as const;

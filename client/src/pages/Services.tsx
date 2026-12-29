@@ -24,7 +24,7 @@ export default function Services() {
       {serviceGroups.map(({ id, title, goals }) => (
         <section key={id} id={id} className="mt-12 scroll-mt-28">
           <h2 className="mb-5 text-3xl text-primary">{title}</h2>
-          <div className="grid gap-5 md:grid-cols-3">
+          <div className={`grid gap-5 ${goals.length === 4 ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
             {goals.map((goal) => (
               <article key={goal.title} className="rounded-3xl border bg-white p-6">
                 <h3 className="mb-3 text-xl">{goal.title}</h3>
@@ -39,13 +39,17 @@ export default function Services() {
         <h2 className="mb-6 text-3xl">Session options</h2>
         <div className="grid gap-6 md:grid-cols-2">
           <div>
-            <h3 className="mb-2 flex items-center gap-2 text-xl"><Video /> Online consultations</h3>
-            <p className="leading-relaxed text-muted-foreground">{onlineServices}.</p>
+            <h3 className="mb-2 flex items-center gap-2 text-xl"><Video /> Online sessions</h3>
+            <p className="leading-relaxed text-muted-foreground">
+              {onlineServices} — all from the comfort of your home.
+            </p>
           </div>
           <div>
             <h3 className="mb-2 flex items-center gap-2 text-xl"><MapPin /> Home visits in {homeVisitCity}</h3>
             <p className="leading-relaxed text-muted-foreground">
-              We practise everyday tasks at home and explore changes to your surroundings that could make them easier.
+              Work on everyday activities in your own space. Together, we
+              explore practical ways to make daily routines and tasks easier,
+              including adaptations to your surroundings.
             </p>
           </div>
         </div>

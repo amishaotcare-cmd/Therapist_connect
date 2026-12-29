@@ -17,18 +17,21 @@ export default function About() {
             Hi, I’m <span className="text-primary">{fullName}</span>
           </h1>
           <p>
-            I’m an occupational therapist. I hold a Bachelor of Occupational
-            Therapy from OT School &amp; Centre, TNMC (2023).
+            I’m an occupational therapist with a Bachelor of Occupational
+            Therapy from OT School &amp; Centre, TNMC.
           </p>
           <p>
-            I work with children, teens, and adults. Your goals might be to
-            help your child enjoy play with friends, manage a busy school day
-            more independently, or feel confident cooking again after an injury.
+            I work with children, teenagers, and adults to make everyday
+            activities more manageable, meaningful, and enjoyable. This could
+            mean helping a child build confidence in play and social
+            interactions, supporting a teenager through the demands of a school
+            day, or helping an adult regain independence in cooking and other
+            daily activities after an injury.
           </p>
           <p>
-            I offer sessions in {languages}. When helpful, I work with
-            families, caregivers, and teachers so the strategies we practise
-            fit into daily routines.
+            Sessions are available in {languages}. Where helpful, I also work
+            alongside families, caregivers, and teachers to make sure the
+            strategies we explore can become part of everyday life.
           </p>
         </div>
       </section>

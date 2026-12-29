@@ -104,10 +104,6 @@ export default function Contact() {
           className="space-y-5 rounded-3xl border bg-white p-5 shadow-sm sm:p-8"
         >
           <h2 className="text-2xl">Send a Message</h2>
-          <p className="text-muted-foreground">
-            This form sends your inquiry to Amisha through Formspree. For
-            privacy, please leave out medical details.
-          </p>
           <div>
             <label htmlFor="name" className="font-medium">
               Full name

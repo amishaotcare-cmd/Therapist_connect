@@ -4,7 +4,7 @@ import {
   Users, Video,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { homeVisitCity, languages, serviceGroups, whatsappBookingUrl } from "@/lib/practice";
+import { fullName, homeVisitCity, languages, serviceGroups, whatsappBookingUrl } from "@/lib/practice";
 import profileImage from "@assets/4f546064-6edb-473d-bc4f-85645fe37baa_1768235206610.jpg";
 
 const illustrations = {
@@ -49,7 +49,7 @@ export default function Home() {
             </svg>
             <div className="flex items-center gap-2 group-hover:text-primary md:absolute md:-left-4 md:bottom-0 md:gap-4 md:rounded-2xl md:bg-white md:px-5 md:py-4 md:shadow-lg md:shadow-primary/10 lg:-left-10">
               <span>
-                <span className="block font-heading text-lg font-bold">Amisha Meshram, BOT</span>
+                <span className="block font-heading text-base font-bold sm:text-lg">{fullName}, BOT</span>
                 <span className="text-sm font-medium text-primary">Meet your therapist</span>
               </span>
               <ArrowRight size={20} className="text-primary" />

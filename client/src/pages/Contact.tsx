@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { email, homeVisitCity, languages, onlineServices, whatsappBookingUrl } from "@/lib/practice";
+import { email, homeVisitCity, languages, onlineServices, shortName, whatsappBookingUrl } from "@/lib/practice";
 
 export default function Contact() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
@@ -39,7 +39,7 @@ export default function Contact() {
       <div className="mb-12 text-center">
         <h1 className="mb-4 text-4xl md:text-5xl">Get in Touch</h1>
         <p className="text-lg text-muted-foreground">
-          Ask a question or request a consultation with Amisha.
+          Ask a question or request a consultation with {shortName}.
         </p>
       </div>
       <div className="grid gap-8 lg:grid-cols-2">
@@ -54,7 +54,7 @@ export default function Contact() {
                 rel="noopener noreferrer"
                 className="font-semibold text-primary hover:underline"
               >
-                Chat with Amisha on WhatsApp
+                Chat with {shortName} on WhatsApp
               </a>
             </div>
           </Card>
@@ -186,7 +186,7 @@ export default function Contact() {
           )}
           {status === "error" && (
             <p role="alert" className="text-red-800">
-              We couldn’t confirm delivery. Please try again or contact Amisha
+              We couldn’t confirm delivery. Please try again or contact {shortName}
               by email or WhatsApp.
             </p>
           )}

@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { Mail, MapPin } from "lucide-react";
-import { email, homeVisitCity, languages } from "@/lib/practice";
+import { email, fullName, homeVisitCity, languages } from "@/lib/practice";
 import { navItems } from "./navigation";
 
 export function Footer() {
@@ -15,7 +15,7 @@ export function Footer() {
                 <span className="font-heading font-bold">AM</span>
               </div>
               <span className="font-heading text-xl font-bold text-primary">
-                Amisha Meshram
+                {fullName}
               </span>
             </div>
             <p className="text-muted-foreground leading-relaxed max-w-sm">
@@ -73,7 +73,7 @@ export function Footer() {
 
         <div className="border-t border-primary/10 pt-8 text-center">
           <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} Amisha Meshram. All rights reserved.
+            © {new Date().getFullYear()} {fullName}. All rights reserved.
           </p>
         </div>
       </div>

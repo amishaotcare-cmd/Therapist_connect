@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Menu, MessageCircle } from "lucide-react";
-import { whatsappBookingUrl } from "@/lib/practice";
+import { fullName, whatsappBookingUrl } from "@/lib/practice";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -55,8 +55,8 @@ export function Navbar() {
             AM
           </span>
           <span className="flex flex-col">
-            <span className="font-heading text-xl font-bold text-primary leading-none">
-              Amisha Meshram
+            <span className="font-heading text-lg sm:text-xl font-bold text-primary leading-none">
+              {fullName}
             </span>
             <span className="text-xs font-medium text-muted-foreground tracking-wide">
               Occupational Therapist
@@ -87,7 +87,7 @@ export function Navbar() {
             className="w-80 max-w-full bg-white overflow-y-auto"
           >
             <SheetTitle className="mt-6 text-2xl text-primary">
-              Amisha Meshram
+              {fullName}
             </SheetTitle>
             <nav
               aria-label="Mobile"

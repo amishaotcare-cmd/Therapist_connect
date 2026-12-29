@@ -3,6 +3,7 @@ import { Switch, Route, useLocation } from "wouter";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { navItems } from "@/components/layout/navigation";
+import { fullName } from "@/lib/practice";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import About from "@/pages/About";
@@ -19,8 +20,8 @@ export default function App() {
       navItems.find((item) => item.href === path)?.name ?? "Page Not Found";
     document.title =
       path === "/"
-        ? "Amisha Meshram | Occupational Therapy in Nagpur & Online"
-        : `${title} | Amisha Meshram`;
+        ? `${fullName} | Occupational Therapy in Nagpur & Online`
+        : `${title} | ${fullName}`;
     const section = document.getElementById(window.location.hash.slice(1));
     if (section) section.scrollIntoView();
     else window.scrollTo(0, 0);

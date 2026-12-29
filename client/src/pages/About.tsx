@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
-import { approachIntro, languages } from "@/lib/practice";
+import { approachIntro, fullName, languages } from "@/lib/practice";
 import profileImage from "@assets/4f546064-6edb-473d-bc4f-85645fe37baa_1768235206610.jpg";
 
 export default function About() {
@@ -9,12 +9,12 @@ export default function About() {
       <section className="grid items-center gap-9 md:grid-cols-[1fr_2fr] lg:gap-16">
         <img
           src={profileImage}
-          alt="Amisha Meshram"
+          alt={fullName}
           className="mx-auto aspect-[4/5] w-52 rounded-t-full rounded-b-3xl object-cover object-top md:w-full"
         />
         <div className="space-y-5 text-lg leading-relaxed text-muted-foreground">
           <h1 className="text-4xl text-foreground lg:text-5xl">
-            Hi, I’m <span className="text-primary">Amisha Meshram</span>
+            Hi, I’m <span className="text-primary">{fullName}</span>
           </h1>
           <p>
             I’m an occupational therapist. I hold a Bachelor of Occupational

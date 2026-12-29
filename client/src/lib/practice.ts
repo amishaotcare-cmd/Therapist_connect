@@ -1,9 +1,11 @@
+export const shortName = "Dr. Amisha";
+export const fullName = `${shortName} Meshram`;
 export const email = "amisha.otcare@gmail.com";
 export const homeVisitCity = "Nagpur";
 export const languages = "Hindi, Marathi, and English";
 export const onlineServices =
   "Assessments, therapy sessions, parent and caregiver coaching, and follow-ups";
-const bookingMessage = "Hi Amisha, I'm interested in a consultation";
+const bookingMessage = `Hi ${shortName}, I'm interested in a consultation`;
 export const whatsappBookingUrl = `https://wa.me/919372603538?text=${encodeURIComponent(bookingMessage)}`;
 
 export const serviceGroups = [

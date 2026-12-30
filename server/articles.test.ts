@@ -52,7 +52,8 @@ test("credits each publisher, validates its links and assigns audiences from hea
   assert.deepEqual(parseFeed(school, "MedicalXpress.com"), []);
   const [episode] = parseFeed(school, "OT Schoolhouse");
   assert.equal(episode.title, "Handwriting & school skills");
-  assert.ok(episode.audiences.includes("Teens"));
+  assert.ok(episode.audiences.includes("Adolescents"));
+  assert.deepEqual(parseFeed(feed("Motor skills in teens"))[0].audiences, ["Adolescents"]);
   assert.ok(parseFeed(feed("Support after stroke recovery"))[0].audiences.includes("Adults"));
   assert.deepEqual(parseFeed(feed("Stimulants and ADHD in school")), []);
 });

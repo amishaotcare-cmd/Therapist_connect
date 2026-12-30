@@ -5,7 +5,7 @@ import type { Article } from "../../../api/articles";
 const dateFormat = new Intl.DateTimeFormat("en-IN", {
   day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata",
 });
-const filters = ["All", "Children", "Teens", "Adults", "Caregivers"] as const;
+const filters = ["All", "Children", "Adolescents", "Adults", "Caregivers"] as const;
 
 export function ReadingList() {
   const header = useRef<HTMLElement>(null);
@@ -19,7 +19,7 @@ export function ReadingList() {
     async function load() {
       let results: Article[] = [];
       try {
-        const response = await fetch("/api/articles?v=3", { signal: controller.signal });
+        const response = await fetch("/api/articles?v=4", { signal: controller.signal });
         const data = response.ok ? await response.json() : [];
         if (Array.isArray(data)) results = data;
       } catch {

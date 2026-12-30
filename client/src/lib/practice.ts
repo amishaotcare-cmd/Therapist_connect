@@ -34,7 +34,7 @@ export const serviceGroups = [
   },
   {
     id: "teens",
-    title: "Teens",
+    title: "Adolescents",
     summary: "Planning schoolwork, navigating friendships, managing strong emotions, and building independent routines.",
     goals: [
       {

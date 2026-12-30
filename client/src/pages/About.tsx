@@ -14,10 +14,10 @@ export function Profile() {
             Therapy from OT School &amp; Centre, TNMC, Mumbai.
           </p>
           <p>
-            I work with children, teenagers, and adults to make everyday
+            I work with children, adolescents, and adults to make everyday
             activities more manageable, meaningful, and enjoyable. This could
             mean helping a child build confidence in play and social
-            interactions, supporting a teenager through the demands of a school
+            interactions, supporting an adolescent through the demands of a school
             day, or helping an adult regain independence in cooking and other
             daily activities after an injury.
           </p>

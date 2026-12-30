@@ -58,19 +58,19 @@ export type Article = {
   published: number;
 };
 
-type Audience = "Children" | "Teens" | "Adults" | "Caregivers";
+type Audience = "Children" | "Adolescents" | "Adults" | "Caregivers";
 
 function audiencesFor(title: string, category: string): Audience[] {
   const groups = new Set<Audience>();
   if (/\b(children|child|kids?|babies|toddlers?|preschool|pediatric)\b/i.test(title)) groups.add("Children");
-  if (/\b(teens?|teenagers?|adolescents?|high school|youth)\b/i.test(title)) groups.add("Teens");
+  if (/\b(teens?|teenagers?|adolescents?|high school|youth)\b/i.test(title)) groups.add("Adolescents");
   if (/\b(adults?|elderly|workplace|return to work)\b/i.test(title)) groups.add("Adults");
   if (groups.size === 0) {
     if (category === "Rehabilitation" || /\bstroke\b/i.test(title)) {
       groups.add("Adults");
     } else {
       groups.add("Children");
-      groups.add("Teens");
+      groups.add("Adolescents");
       if (category !== "School skills" && !/\bschool\b/i.test(title)) groups.add("Adults");
     }
   }

@@ -14,7 +14,7 @@ export function Footer() {
           <div className="space-y-4">
             <Brand />
             <p className="text-muted-foreground leading-relaxed max-w-sm">
-              Occupational therapy for children, teens, and adults.
+              Occupational therapy for children, adolescents, and adults.
               Sessions available in {languages}.
             </p>
           </div>

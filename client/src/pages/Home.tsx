@@ -114,7 +114,7 @@ export default function Home() {
             <h1>Occupational therapy<br />for <em>everyday life.<svg aria-hidden="true" viewBox="0 0 410 26" preserveAspectRatio="none">
               <path pathLength="1" d="M5 21C116 3 295 2 402 13M65 24Q180 8 335 18"/>
             </svg></em></h1>
-            <p>I help children, teens, and adults build skills and confidence for the activities that matter to them.</p>
+            <p>I help children, adolescents, and adults build skills and confidence for the activities that matter to them.</p>
             <div className="actions">
               <BookingLink />
               <a href="#services" className="pill secondary">Explore services <ArrowDown size={18}/></a>
